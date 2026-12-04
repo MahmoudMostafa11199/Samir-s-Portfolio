@@ -1,26 +1,149 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f7f9fc;
+  --band: #eef2f7;
+  --card: #ffffff;
+  --placeholder: #e6ecf4;
+  --border: #dce3ee;
+  --divider: #e3e9f1;
+  --text: #0f172a;
+  --muted: #5b6b82;
+  --accent: #16a34a;
+  --accent-hover: #00812b;
+  --on-accent: #ffffff;
+
+  color-scheme: light;
+}
+
+/* Dark mode */
+.dark {
+  --bg: #0e1116;
+  --band: #12161c;
+  --card: #161b22;
+  --placeholder: #1c2430;
+  --border: #2a3340;
+  --divider: #1a212b;
+  --text: #e6edf3;
+  --muted: #8b98a8;
+  --accent: #22c55e;
+  --accent-hover: #00812b;
+  --on-accent: #0e1116;
+
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-page: var(--bg);
+  --color-band: var(--band);
+  --color-card: var(--card);
+  --color-placeholder: var(--placeholder);
+  --color-line: var(--border);
+  --color-divider: var(--divider);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (min-width: 48rem) {
+    padding-inline: 3rem;
   }
 }
 
+@utility grid-bg {
+  background-image:
+    linear-gradient(var(--divider) 1px, transparent 1px),
+    linear-gradient(90deg, var(--divider) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+}
+
+@utility glow-bg {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 24%, transparent),
+    transparent 68%
+  );
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ibm-sans), sans-serif;
+}
+
+html[lang='ar'] body {
+  font-family: var(--font-ibm-plex-arabic), var(--font-ibm-sans), sans-serif;
+}
+
+.mono {
+  font-family: var(--font-plex-mono), monospace;
+}
+
+*:disabled {
+  cursor: not-allowed !important;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+/*------------ Logo -----------*/
+.logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 70px;
+  height: 36px;
+  color: var(--text);
+  direction: ltr;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.logo svg {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 27px;
+  width: 42px;
+  height: 24px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4px;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+}
+html[lang='ar'] .eyebrow {
+  letter-spacing: 0;
 }
