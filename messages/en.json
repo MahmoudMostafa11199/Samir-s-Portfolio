@@ -1,0 +1,261 @@
+{
+  "Nav": {
+    "home": "Home",
+    "services": "Services",
+    "caseStudies": "Case Studies",
+    "blog": "Blog",
+    "about": "About",
+    "contact": "Contact",
+    "mainNavigation": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+
+  "Theme": {
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  },
+
+  "Language": {
+    "switchToArabic": "التبديل إلى العربية",
+    "switchToEnglish": "Switch to English"
+  },
+
+  "Hero": {
+    "eyebrow": "Global SEO",
+    "name": "Samir Mustafa",
+    "role": "Search Engine Optimization Specialist",
+    "summary": "Data-driven SEO strategies that lift organic visibility and drive steady growth.",
+    "primaryCta": "View my work",
+    "secondaryCta": "Contact me",
+    "photoLabel": "Portrait of Samir Mustafa, SEO specialist",
+    "statTraffic": "organic traffic growth",
+    "statExperience": "years of experience"
+  },
+  
+  "Stats": {
+    "years": "Years of experience",
+    "traffic": "Organic traffic increase",
+    "projects": "Projects delivered"
+  },
+  
+  "HomeAbout": {
+    "eyebrow": "About",
+    "title": "Digital marketing that turns data into growth",
+    "body": "I build search strategies that combine technical precision with creativity, from technical audits and on-page work to link building and content, so both search engines and people are satisfied.",
+    "more": "More about me"
+  },
+  
+  "Sectors": {
+    "local": "Local businesses",
+    "ecommerce": "E-commerce",
+    "b2b": "B2B SaaS"
+  },
+  
+  "Services": {
+    "eyebrow": "Services",
+    "title": "What I do",
+    "technicalSeo": {
+      "title": "Technical SEO",
+      "description": "Audits that fix crawling, indexing and speed issues holding a site back."
+    },
+    
+    "onPageSeo": {
+      "title": "On-Page SEO",
+      "description": "Content, structure and metadata tuned for the searches that matter."
+    },
+    
+    "linkBuilding": {
+      "title": "Link Building",
+      "description": "Quality links that build authority and support lasting rankings."
+    },
+    
+    "contentStrategy": {
+      "title": "Content Strategy",
+      "description": "Topic plans that match search intent and move readers to act."
+    },
+    
+    "googleAds": {
+      "title": "Google Ads",
+      "description": "Paid campaigns built around return on investment."
+    },
+    
+    "analytics": {
+      "title": "Analytics & Reporting",
+      "description": "GA4 and Search Console reporting that turns data into decisions."
+    }
+  },
+  
+  "HomeSections": {
+    "caseStudiesEyebrow": "Case studies",
+    "caseStudiesTitle": "Results that speak",
+    "allCaseStudies": "All case studies",
+    "experienceEyebrow": "Experience",
+    "experienceTitle": "Recent roles",
+    "toolsEyebrow": "Tools",
+    "toolsTitle": "What I work with",
+    "testimonialsEyebrow": "Testimonials",
+    "testimonialsTitle": "Kind words"
+  },
+  
+  "Testimonial": {
+    "quote": "[Client quote]",
+    "attribution": "[Name], [Role] at [Company]"
+  },
+  
+  "CaseCard": {
+    "screenshot": "[Screenshot]",
+    "readCaseStudy": "Read case study"
+  },
+  
+  "CaseStudiesPage": {
+    "eyebrow": "Case studies",
+    "title": "Results that speak",
+    "intro": "[Short intro]"
+  },
+  
+  "CaseDetail": {
+    "back": "All case studies",
+    "heroScreenshot": "[Hero screenshot]",
+    "metrics": {
+      "traffic": "Organic traffic",
+      "keywords": "Keywords on page 1",
+      "conversions": "Conversions"
+    },
+    "meta": {
+      "client": "Client / Industry",
+      "role": "My role",
+      "duration": "Duration",
+      "tools": "Tools"
+    },
+    "challenge": {
+      "eyebrow": "Challenge",
+      "title": "The challenge",
+      "body": "[Challenge paragraph]"
+    },
+    "approach": {
+      "eyebrow": "Approach",
+      "title": "What I did",
+      "intro": "[Short intro]",
+      "strategy": "Strategy",
+      "technical": "Technical fixes",
+      "content": "Content",
+      "links": "Links",
+      "detail": "[One-line detail]"
+    },
+    "results": {
+      "eyebrow": "Impact",
+      "title": "The results",
+      "searchConsole": "[Search Console]",
+      "ga4": "[GA4]"
+    },
+    "next": {
+      "eyebrow": "Up next",
+      "title": "[Next case study]"
+    }
+  },
+  
+  "AboutPage": {
+    "eyebrow": "About",
+    "title": "Digital marketing that turns data into growth",
+    "photoLabel": "Portrait of Samir Mustafa, SEO specialist",
+    "bio1": "[Longer bio, paragraph 1]",
+    "bio2": "[Longer bio, paragraph 2]",
+    "bio3": "[Longer bio, paragraph 3]",
+    "contactLink": "Contact me",
+    "experienceEyebrow": "Experience",
+    "experienceTitle": "Where I’ve worked",
+    "achievement": "[Achievement]",
+    "tag": "[tag]",
+    "moreExperience": "More experience",
+    "skillsEyebrow": "Expertise",
+    "skillsTitle": "Skills & tools",
+    "skills": {
+      "technicalSeo": "Technical SEO",
+      "onPageSeo": "On-Page SEO",
+      "linkBuilding": "Link Building",
+      "contentStrategy": "Content Strategy",
+      "googleAds": "Google Ads",
+      "analytics": "Analytics & Reporting",
+      "globalSeo": "Global SEO",
+      "ranking": "Search Engine Ranking",
+      "sem": "SEM"
+    },
+
+    "education": {
+      "eyebrow": "Education",
+      "degree": "Bachelor of Commerce",
+      "field": "Business Administration and Management",
+      "university": "Mansoura University",
+      "period": "2017 – 2021"
+    },
+
+    "certifications": {
+      "eyebrow": "Certifications",
+      "socialMediaManagement": "Social Media Management",
+      "socialMediaMarketer": "Become a Social Media Marketer",
+      "digitalWorld": "Marketing in a Digital World",
+      "capstone": "Digital Marketing Capstone",
+      "master": "Master Digital Marketing"
+    }
+  },
+
+  "Blog": {
+    "eyebrow": "Blog",
+    "title": "Insights on search and growth",
+    "intro": "[Short intro]",
+    "cover": "[Cover image]",
+    "readArticle": "Read article",
+    "minRead": "{minutes} min read",
+    "back": "All articles",
+    "nextEyebrow": "Next article",
+    "sectionHeading": "[Section heading]",
+    "paragraph": "[Article paragraph]"
+  },
+
+  "ContactPage": {
+    "eyebrow": "Contact",
+    "title": "Let’s grow your search visibility",
+    "welcome": "[Welcome line]",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "other": "[Other account]",
+    "connect": "Connect",
+    "basedIn": "Egypt",
+    "replies": "[Replies within ..]"
+  },
+
+  "ContactBand": {
+    "title": "Let’s grow your search visibility",
+    "body": "[Short line]",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "linkedin": "LinkedIn"
+  },
+
+  "Footer": {
+    "line": "[Short line]",
+    "copyright": "© 2026 Samir Mustafa",
+    "linkedin": "LinkedIn",
+    "whatsapp": "WhatsApp",
+    "email": "Email"
+  },
+
+  "Meta": {
+    "siteName": "Samir Mustafa",
+    "homeTitle": "SEO Specialist, Global & International SEO",
+    "homeDescription": "SEO specialist with 6+ years of experience in global and international SEO. Technical SEO, content strategy and link building that grow organic traffic.",
+    "aboutDescription": "Meet Samir Mustafa, an SEO specialist with 6+ years of experience across local businesses, e-commerce and B2B SaaS.",
+    "contactDescription": "Get in touch with Samir Mustafa to grow your search visibility.",
+    "caseStudiesDescription": "SEO case studies with measurable results in organic traffic, rankings and conversions.",
+    "blogDescription": "Articles on technical SEO, content strategy and link building."
+  },
+
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for may have been moved, renamed, or no longer exists.",
+    "home": "Back to Home",
+    "back": "Go back"
+  }
+}
