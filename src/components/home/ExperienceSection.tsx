@@ -1,0 +1,37 @@
+import { getTranslations } from 'next-intl/server';
+import { SectionHeading } from '../ui/SectionHeading';
+import { roles } from '@/utils/constants';
+
+export default async function ExperienceSection() {
+  const t = await getTranslations('HomeSections');
+
+  return (
+    <section className="bg-band py-18 md:py-24">
+      <div className="container">
+        <SectionHeading
+          eyebrow={t('experienceEyebrow')}
+          title={t('experienceTitle')}
+        />
+
+        <div className="mt-10 grid gap-3 md:gap-0 md:border-t md:border-line">
+          {roles.map(({ company, role, period, location }) => (
+            <article
+              key={company}
+              className="grid grid-cols-1 gap-1.75 rounded-xl border border-line bg-card p-5 md:grid-cols-[1.1fr_1.2fr_1.2fr_.7fr] md:items-center md:gap-6 md:rounded-none md:border-0 md:border-b md:bg-transparent md:px-0 md:py-6"
+            >
+              <strong>{company}</strong>
+              <span className="text-sm text-muted">{role}</span>
+              <time
+                dir="ltr"
+                className="mono text-[13px] text-muted text-start"
+              >
+                {period}
+              </time>
+              <span className="text-sm text-muted">{location}</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
