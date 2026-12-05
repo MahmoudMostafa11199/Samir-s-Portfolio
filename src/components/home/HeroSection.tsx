@@ -42,11 +42,11 @@ export default async function HeroSection() {
 
         <div className="relative flex h-102.5 w-full items-center justify-center md:h-110 md:w-100 md:justify-self-end">
           <div className="absolute size-110 rounded-full blur-[18px] bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_24%,transparent),transparent_68%)]" />
-          <div className="relative z-10 flex h-93.75 w-75 items-center justify-center overflow-hidden rounded-xl border border-line text-sm text-muted md:h-100 md:w-[320px]">
+          <div className="relative z-10 h-93.75 w-75 overflow-hidden md:h-100 md:w-[320px]">
             <Image
-              src="/samir.webp"
+              src="/images/samir.webp"
               alt={t('photoLabel')}
-              className="object-cover"
+              className="object-cover rounded-md"
               fill
               priority
             />
