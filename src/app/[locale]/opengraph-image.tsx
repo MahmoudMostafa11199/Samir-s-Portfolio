@@ -6,12 +6,15 @@ export const alt = 'Samir Mustafa | SEO Specialist';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default async function OpengraphImage() {
-  // Put Samir's photo here (JPG, ideally under 500 KB)
-  const photo = await readFile(
-    join(process.cwd(), 'public/images/og-image-light.jpeg'),
-  );
-  const photoSrc = `data:image/jpeg;base64,${photo.toString('base64')}`;
+type Props = { params: Promise<{ locale: string }> };
+
+export default async function OpengraphImage({ params }: Props) {
+  const { locale } = await params;
+  const file =
+    locale === 'ar' ? 'og-image-light-ar.jpeg' : 'og-image-light.jpeg';
+
+  const image = await readFile(join(process.cwd(), 'public/images', file));
+  const photoSrc = `data:image/jpeg;base64,${image.toString('base64')}`;
 
   return new ImageResponse(
     <div
@@ -136,17 +139,7 @@ export default async function OpengraphImage() {
           }}
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={photoSrc}
-          width={340}
-          height={420}
-          alt=""
-          style={{
-            objectFit: 'cover',
-            borderRadius: 20,
-            border: '2px solid #2A3340',
-          }}
-        />
+        <img src={photoSrc} width={1200} height={630} alt="" />
       </div>
     </div>,
     size,
