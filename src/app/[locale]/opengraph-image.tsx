@@ -8,11 +8,10 @@ export const contentType = 'image/png';
 
 export default async function OpengraphImage() {
   // Put Samir's photo here (JPG, ideally under 500 KB)
-  // const photo = await readFile(join(process.cwd(), 'public/images/samir.png'));
-  // const photoSrc = `data:image/jpeg;base64,${photo.toString('base64')}`;
-
-  const photo = await readFile(join(process.cwd(), 'public/images/samir.png'));
-  const photoSrc = `data:image/png;base64,${photo.toString('base64')}`;
+  const photo = await readFile(
+    join(process.cwd(), 'public/images/og-image-light.jpeg'),
+  );
+  const photoSrc = `data:image/jpeg;base64,${photo.toString('base64')}`;
 
   return new ImageResponse(
     <div

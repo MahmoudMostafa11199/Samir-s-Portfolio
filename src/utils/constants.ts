@@ -115,4 +115,4 @@ export const placeholderPosts: BlogPost[] = Array.from(
 
 //
 export const siteUrl =
-  process.env.NEXT_PUBLIC_DOMAIN_URL ?? 'http://localhost:3000';
+  process.env.NEXT_PUBLIC_DOMAIN_URL ?? 'https://samir-elshahat.vercel.app';

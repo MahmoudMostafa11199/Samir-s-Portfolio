@@ -1,5 +1,5 @@
 const SITE_URL =
-  process.env.NEXT_PUBLIC_DOMAIN_URL ?? 'https://samir-mostafa.vercel.app';
+  process.env.NEXT_PUBLIC_DOMAIN_URL ?? 'https://samir-elshahat.vercel.app';
 
 export function buildPersonSchema(locale: 'en' | 'ar') {
   return {
