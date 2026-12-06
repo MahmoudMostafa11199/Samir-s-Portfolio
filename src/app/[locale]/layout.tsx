@@ -12,9 +12,10 @@ import React from 'react';
 import '@/app/globals.css';
 import Navbar from '@/components/shared/Navbar';
 import { ThemeProvider } from '@/hooks/ThemeProvider';
-import ScrollToTop from '@/components/ui/ScrollToTop';
+import ScrollToTop from '@/components/shared/ScrollToTop';
 import Footer from '@/components/shared/Footer';
 import { siteUrl } from '@/utils/constants';
+import WhatsappButton from '@/components/shared/WhatsappButton';
 
 // Font for arabic
 const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
@@ -123,6 +124,7 @@ export default async function RootLayout({
             </div>
 
             <ScrollToTop />
+            <WhatsappButton />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
