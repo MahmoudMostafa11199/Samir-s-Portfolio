@@ -1,0 +1,32 @@
+import { getTranslations } from 'next-intl/server';
+import { SectionHeading } from '../ui/SectionHeading';
+
+type Step = { title: string; text: string };
+
+export default async function ProcessSection() {
+  const t = await getTranslations('Process');
+  const steps = t.raw('steps') as Step[];
+
+  return (
+    <section className="container pt-18 pb-8 md:pt-24">
+      <SectionHeading eyebrow={t('eyebrow')} title={t('title')} />
+
+      <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, index) => (
+          <li
+            key={step.title}
+            className="rounded-xl border border-line bg-card p-6"
+          >
+            <span className="font-mono text-sm text-accent">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 className="mt-4 text-lg font-semibold">
+              {step.title}
+            </h3>
+            <p className="mt-2 text-sm text-muted">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

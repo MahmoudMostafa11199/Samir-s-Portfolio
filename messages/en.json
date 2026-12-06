@@ -32,26 +32,26 @@
     "statTraffic": "organic traffic growth",
     "statExperience": "years of experience"
   },
-  
+
   "Stats": {
     "years": "Years of experience",
     "traffic": "Organic traffic increase",
     "projects": "Projects delivered"
   },
-  
+
   "HomeAbout": {
     "eyebrow": "About",
     "title": "Digital marketing that turns data into growth",
     "body": "I build search strategies that combine technical precision with creativity, from technical audits and on-page work to link building and content, so both search engines and people are satisfied.",
     "more": "More about me"
   },
-  
+
   "Sectors": {
     "local": "Local businesses",
     "ecommerce": "E-commerce",
     "b2b": "B2B SaaS"
   },
-  
+
   "Services": {
     "eyebrow": "Services",
     "title": "What I do",
@@ -59,33 +59,33 @@
       "title": "Technical SEO",
       "description": "Audits that fix crawling, indexing and speed issues holding a site back."
     },
-    
+
     "onPageSeo": {
       "title": "On-Page SEO",
       "description": "Content, structure and metadata tuned for the searches that matter."
     },
-    
+
     "linkBuilding": {
       "title": "Link Building",
       "description": "Quality links that build authority and support lasting rankings."
     },
-    
+
     "contentStrategy": {
       "title": "Content Strategy",
       "description": "Topic plans that match search intent and move readers to act."
     },
-    
+
     "googleAds": {
       "title": "Google Ads",
       "description": "Paid campaigns built around return on investment."
     },
-    
+
     "analytics": {
       "title": "Analytics & Reporting",
       "description": "GA4 and Search Console reporting that turns data into decisions."
     }
   },
-  
+
   "HomeSections": {
     "caseStudiesEyebrow": "Case studies",
     "caseStudiesTitle": "Results that speak",
@@ -97,23 +97,207 @@
     "testimonialsEyebrow": "Testimonials",
     "testimonialsTitle": "Kind words"
   },
-  
+
+  "ServicePage": {
+    "includes": "What's included",
+    "process": "How it works",
+    "faq": "Common questions",
+    "cta": "Talk to me"
+  },
+
+  "ServicePages": {
+    "technicalSeo": {
+      "name": "Technical SEO",
+      "metaTitle": "Technical SEO Services",
+      "metaDescription": "Technical SEO audits and fixes for crawling, indexing, site speed and structure, so search engines can find and understand your website.",
+      "intro": "Technical SEO makes sure search engines can find, crawl and understand your website, so your content has a fair chance to rank.",
+      "includes": [
+        "Full technical audit of your site",
+        "Crawling and indexing fixes",
+        "Site speed and Core Web Vitals improvements",
+        "Mobile-friendliness checks",
+        "Site structure, internal linking and URL clean-up",
+        "Structured data (schema) setup"
+      ],
+      "steps": [
+        "Audit the site and find the issues",
+        "Prioritize fixes by impact",
+        "Apply them with your team or developer",
+        "Re-check in Search Console and report"
+      ],
+      "faq": [
+        {
+          "q": "Do I need technical SEO if my content is good?",
+          "a": "Yes. Even great content can't rank if search engines can't properly access it."
+        },
+        {
+          "q": "Can you work with my current developer?",
+          "a": "Yes. I provide clear, prioritized fixes that your developer can apply."
+        }
+      ]
+    },
+    "onPageSeo": {
+      "name": "On-Page SEO",
+      "metaTitle": "On-Page SEO Services",
+      "metaDescription": "On-page SEO that aligns your titles, content and structure with what your customers search for, so each page can rank for the right keywords.",
+      "intro": "On-page SEO improves the content and structure of each page so it matches what people search for and is clear to search engines.",
+      "includes": [
+        "Keyword research and search intent mapping",
+        "Title tags and meta descriptions",
+        "Headings and content structure",
+        "Content optimization for target keywords",
+        "Internal linking between related pages",
+        "Image optimization (alt text and file size)"
+      ],
+      "steps": [
+        "Research keywords and search intent",
+        "Map keywords to the right pages",
+        "Optimize titles, content and structure",
+        "Track rankings and keep refining"
+      ],
+      "faq": [
+        {
+          "q": "How is on-page SEO different from technical SEO?",
+          "a": "Technical SEO makes your site accessible to search engines, while on-page SEO improves what each page says and how it is structured for the searches that matter."
+        },
+        {
+          "q": "Do you rewrite my content?",
+          "a": "I optimize your existing pages first. If a page needs a rewrite or new content, we agree on that before starting."
+        }
+      ]
+    },
+    "linkBuilding": {
+      "name": "Link Building",
+      "metaTitle": "Link Building Services",
+      "metaDescription": "Quality link building that earns relevant backlinks, builds authority and supports lasting rankings, without risky shortcuts.",
+      "intro": "Link building earns links from relevant, trustworthy websites, which builds your site's authority and supports lasting rankings.",
+      "includes": [
+        "Backlink audit of your current profile",
+        "Competitor link gap analysis",
+        "Link opportunities in your industry",
+        "Outreach and content-driven link earning",
+        "Business directory and citation listings",
+        "Cleanup of harmful or spammy links"
+      ],
+      "steps": [
+        "Audit your current backlinks",
+        "Study competitors and find gaps",
+        "Build links from relevant, quality sources",
+        "Monitor the link profile and report"
+      ],
+      "faq": [
+        {
+          "q": "Do you use paid or low-quality links?",
+          "a": "No. I focus on relevant, quality sources, because risky shortcuts can harm your site instead of helping it."
+        },
+        {
+          "q": "How many links will I get?",
+          "a": "It depends on your industry and competition. I focus on the quality and relevance of each link, not on a fixed number."
+        }
+      ]
+    },
+    "contentStrategy": {
+      "name": "Content Strategy",
+      "metaTitle": "Content Strategy Services",
+      "metaDescription": "A content strategy built around what your audience searches for, so every piece has a clear purpose and moves readers to act.",
+      "intro": "Content strategy plans topics around what your audience searches for, so every piece of content has a clear purpose and moves readers to act.",
+      "includes": [
+        "Audience and search intent research",
+        "Keyword and topic research",
+        "Content gap analysis against competitors",
+        "Content calendar and priorities",
+        "Detailed briefs for writers",
+        "Refreshing and improving existing content"
+      ],
+      "steps": [
+        "Research your audience and their searches",
+        "Find topics and gaps against competitors",
+        "Plan and prioritize a content calendar",
+        "Measure performance and update the plan"
+      ],
+      "faq": [
+        {
+          "q": "Do you write the content yourself?",
+          "a": "I plan the strategy and provide detailed briefs. Whether I write the content or work with your writers is something we agree on at the start."
+        },
+        {
+          "q": "How is this different from just publishing blog posts?",
+          "a": "A strategy chooses topics based on search demand and your business goals, so each piece has a purpose instead of being published at random."
+        }
+      ]
+    }
+  },
+
+  "Faq": {
+    "eyebrow": "FAQ",
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "What exactly do you do?",
+        "a": "I help businesses get found on Google through technical fixes, on-page optimization, content strategy and link building, then track results with GA4 and Search Console."
+      },
+      {
+        "q": "When will I see results?",
+        "a": "SEO is gradual. Early improvements can appear within the first few months, while stronger rankings take longer depending on competition and the site's condition."
+      },
+      {
+        "q": "How do we work together?",
+        "a": "We start by auditing your site and goals, agree on a plan, then I implement it and report on progress regularly."
+      },
+      {
+        "q": "Who do you work with?",
+        "a": "Local businesses, e-commerce stores and B2B SaaS companies."
+      },
+      {
+        "q": "Which tools do you use?",
+        "a": "Google Search Console, GA4, Ahrefs and SEMrush."
+      },
+      {
+        "q": "Do you guarantee the #1 spot?",
+        "a": "No one can honestly guarantee a #1 ranking, because search engines decide it. What I commit to is a clear plan, measurable work and transparent reporting."
+      }
+    ]
+  },
+
+  "Process": {
+    "eyebrow": "Process",
+    "title": "How I work",
+    "steps": [
+      {
+        "title": "Audit",
+        "text": "I review your site, competitors and goals to find what is holding you back and where the opportunities are."
+      },
+      {
+        "title": "Plan",
+        "text": "A clear strategy with priorities, so effort goes where it will matter most."
+      },
+      {
+        "title": "Implement",
+        "text": "Technical fixes, on-page improvements, content and link building, carried out step by step."
+      },
+      {
+        "title": "Track and improve",
+        "text": "Regular reports from GA4 and Search Console, and continuous improvements based on the data."
+      }
+    ]
+  },
+
   "Testimonial": {
     "quote": "[Client quote]",
     "attribution": "[Name], [Role] at [Company]"
   },
-  
+
   "CaseCard": {
     "screenshot": "[Screenshot]",
     "readCaseStudy": "Read case study"
   },
-  
+
   "CaseStudiesPage": {
     "eyebrow": "Case studies",
     "title": "Results that speak",
     "intro": "[Short intro]"
   },
-  
+
   "CaseDetail": {
     "back": "All case studies",
     "heroScreenshot": "[Hero screenshot]",
@@ -154,7 +338,7 @@
       "title": "[Next case study]"
     }
   },
-  
+
   "AboutPage": {
     "eyebrow": "About",
     "title": "Digital marketing that turns data into growth",
@@ -240,6 +424,11 @@
     "linkedin": "LinkedIn",
     "whatsapp": "WhatsApp",
     "email": "Email"
+  },
+
+  "WhatsappButton": {
+    "label": "Chat on WhatsApp",
+    "message": "Hello Samir, I'd like to ask about your SEO services."
   },
 
   "Meta": {

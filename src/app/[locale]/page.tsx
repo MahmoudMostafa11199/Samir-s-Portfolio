@@ -1,17 +1,19 @@
-import { getTranslations } from 'next-intl/server';
 import AboutSection from '@/components/home/AboutSection';
 import CaseStudiesSection from '@/components/home/CaseStudiesSection';
 import ExperienceSection from '@/components/home/ExperienceSection';
+import FaqSection from '@/components/home/FaqSection';
 import HeroSection from '@/components/home/HeroSection';
+import ProcessSection from '@/components/home/ProcessSection';
 import ServicesSection from '@/components/home/ServicesSection';
 import Stats from '@/components/home/StatsSection';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import ToolsSection from '@/components/home/ToolsSection';
+import JsonLd from '@/components/seo/JsonLd';
 import ContactBand from '@/components/shared/ContactBand';
+import { buildPersonSchema } from '@/utils/schema';
 import { buildMetadata } from '@/utils/seo';
 import { Metadata } from 'next';
-import JsonLd from '@/components/seo/JsonLd';
-import { buildPersonSchema } from '@/utils/schema';
+import { getTranslations } from 'next-intl/server';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -43,11 +45,15 @@ export default async function Home({ params }: Props) {
 
       <ServicesSection />
 
+      <ProcessSection />
+
       <CaseStudiesSection />
 
       <ExperienceSection />
 
       <ToolsSection />
+
+      <FaqSection />
 
       <TestimonialsSection />
 
