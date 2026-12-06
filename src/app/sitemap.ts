@@ -1,5 +1,6 @@
 import { routing } from '@/i18n/routing';
 import { placeholderCases, placeholderPosts, siteUrl } from '@/utils/constants';
+import { serviceSlugs } from '@/utils/services';
 import type { MetadataRoute } from 'next';
 
 const paths = [
@@ -8,6 +9,7 @@ const paths = [
   '/blog',
   '/about',
   '/contact',
+  ...serviceSlugs.map(({ slug }) => `/services/${slug}`),
   ...placeholderCases.map(({ slug }) => `/caseStudies/${slug}`),
   ...placeholderPosts.map(({ slug }) => `/blog/${slug}`),
 ];

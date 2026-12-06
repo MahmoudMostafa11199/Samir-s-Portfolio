@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { SectionHeading } from '../ui/SectionHeading';
+import { serviceSlugs } from '@/utils/services';
+import { Link } from '@/i18n/navigation';
 
 const services = [
   'technicalSeo',
@@ -19,20 +21,34 @@ export default async function ServicesSection() {
         <SectionHeading eyebrow={t('eyebrow')} title={t('title')} />
 
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {services.map((key, index) => (
-            <article
-              key={key}
-              className="min-h-45 rounded-xl border border-line bg-card p-6 transition-colors duration-200 hover:border-accent md:min-h-51.5"
-            >
-              <span className="text-[13px] text-accent">0{index + 1}</span>
-              <h3 className="mt-8.75 mb-2 text-xl leading-7 font-semibold">
-                {t(`${key}.title`)}
-              </h3>
-              <p className="text-sm leading-5.5 text-muted">
-                {t(`${key}.description`)}
-              </p>
-            </article>
-          ))}
+          {services.map((key, index) => {
+            const page = serviceSlugs.find((s) => s.key === key);
+            const title = t(`${key}.title`);
+
+            return (
+              <article
+                key={key}
+                className="relative min-h-45 rounded-xl border border-line bg-card p-6 transition-colors duration-200 hover:border-accent md:min-h-51.5"
+              >
+                <span className="text-[13px] text-accent">0{index + 1}</span>
+                <h3 className="mt-8.75 mb-2 text-xl leading-7 font-semibold">
+                  {page ? (
+                    <Link
+                      href={`/services/${page.slug}`}
+                      className="after:absolute after:inset-0"
+                    >
+                      {title}
+                    </Link>
+                  ) : (
+                    title
+                  )}
+                </h3>
+                <p className="text-sm leading-5.5 text-muted">
+                  {t(`${key}.description`)}
+                </p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
