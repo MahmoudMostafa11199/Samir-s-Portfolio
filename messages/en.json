@@ -357,27 +357,35 @@
     "items": [
       {
         "q": "What exactly do you do?",
-        "a": "I help businesses get found on Google through technical fixes, on-page optimization, content strategy and link building, then track results with GA4 and Search Console."
+        "a": "I help businesses improve their visibility in search engines through data-driven SEO strategies, including technical analysis, keyword research, content optimization, link building and user experience improvements, with the goal of attracting qualified traffic that supports business growth."
       },
       {
         "q": "When will I see results?",
-        "a": "SEO is gradual. Early improvements can appear within the first few months, while stronger rankings take longer depending on competition and the site's condition."
+        "a": "Results vary depending on the site's condition, competition and industry, but signs of improvement usually start to appear within 3 to 6 months. SEO is a long-term investment that needs continuous follow-up and optimization to achieve sustainable results."
       },
       {
         "q": "How do we work together?",
-        "a": "We start by auditing your site and goals, agree on a plan, then I implement it and report on progress regularly."
+        "a": "We start by understanding your business and goals, then analyze your website and competitors and build a clear strategy with actionable priorities. After that, we implement the improvements and track performance through clear reports and data."
       },
       {
         "q": "Who do you work with?",
-        "a": "Local businesses, e-commerce stores and B2B SaaS companies."
+        "a": "I work with companies and brands across different industries, including e-commerce, services and SaaS platforms, whether they target a local market or international markets. I focus on understanding the nature of each business and designing a strategy that fits its goals."
       },
       {
         "q": "Which tools do you use?",
-        "a": "Google Search Console, GA4, Ahrefs and SEMrush."
+        "a": "I rely on a set of analysis and research tools, most notably Google Analytics 4, Google Search Console, Ahrefs, SEMrush and Screaming Frog, in addition to other Google tools for tracking performance and analyzing data."
       },
       {
-        "q": "Do you guarantee the #1 spot?",
-        "a": "No one can honestly guarantee a #1 ranking, because search engines decide it. What I commit to is a clear plan, measurable work and transparent reporting."
+        "q": "Do you guarantee the #1 spot on Google?",
+        "a": "No SEO specialist can guarantee a specific ranking in search results, because Google relies on changing factors and algorithms. But I can guarantee that I work with a clear strategy and sound SEO practices, while tracking performance and continuously improving your chances to compete."
+      },
+      {
+        "q": "Do you help my website appear in ChatGPT and AI search answers?",
+        "a": "Yes. I work on improving websites' presence on AI-powered search platforms such as ChatGPT and Google AI Overviews, through GEO (Generative Engine Optimization) strategies, content optimization and strengthening the site's credibility, to increase its chances of appearing as a source in the answers."
+      },
+      {
+        "q": "Do you guarantee my brand will appear in AI tool answers?",
+        "a": "I do not guarantee a specific appearance or a constant mention of the brand, because that depends on the platforms' own systems and recommendations. But I work on improving the factors that increase the chances of your brand appearing and its content being cited in AI answers."
       }
     ]
   },
