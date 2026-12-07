@@ -54,35 +54,38 @@
 
   "Services": {
     "eyebrow": "Services",
-    "title": "What I do",
+    "title": "SEO solutions that help your website compete and grow",
     "technicalSeo": {
       "title": "Technical SEO",
-      "description": "Audits that fix crawling, indexing and speed issues holding a site back."
+      "description": "Improving the site's technical structure and fixing crawling, indexing and performance issues to make sure your pages appear in search results."
     },
-
+    "seoStrategy": {
+      "title": "SEO Strategy",
+      "description": "Analyzing the market and competitors, discovering search opportunities, and building a strategy that targets the right keywords for your business."
+    },
     "onPageSeo": {
       "title": "On-Page SEO",
-      "description": "Content, structure and metadata tuned for the searches that matter."
+      "description": "Optimizing site pages, content, headings and internal links to increase the relevance of pages to targeted searches."
     },
-
+    "internationalSeo": {
+      "title": "International SEO",
+      "description": "Developing multi-language and multi-market search strategies and improving audience targeting through Hreflang and content localization."
+    },
     "linkBuilding": {
       "title": "Link Building",
-      "description": "Quality links that build authority and support lasting rankings."
+      "description": "Building an external link strategy from trusted, relevant sources to strengthen the site's authority and its presence in search results."
     },
-
+    "analyticsReporting": {
+      "title": "Analytics & Reporting",
+      "description": "Analyzing search, traffic and conversion data with GA4 and Google Search Console to measure performance and identify growth opportunities."
+    },
     "contentStrategy": {
       "title": "Content Strategy",
       "description": "Topic plans that match search intent and move readers to act."
     },
-
     "googleAds": {
       "title": "Google Ads",
       "description": "Paid campaigns built around return on investment."
-    },
-
-    "analytics": {
-      "title": "Analytics & Reporting",
-      "description": "GA4 and Search Console reporting that turns data into decisions."
     }
   },
 
@@ -223,6 +226,126 @@
         {
           "q": "How is this different from just publishing blog posts?",
           "a": "A strategy chooses topics based on search demand and your business goals, so each piece has a purpose instead of being published at random."
+        }
+      ]
+    },
+    "googleAds": {
+      "name": "Google Ads",
+      "metaTitle": "Google Ads Management Services",
+      "metaDescription": "Google Ads campaigns built around your goals, with conversion tracking, budget control and monthly reporting, so every click is measured against real results.",
+      "intro": "I run Google Ads campaigns that bring visitors who are ready to take action, and I track every part of the budget against real results.",
+      "includes": [
+        "Review of your current account and goals",
+        "Keyword research",
+        "Campaign structure and ad copywriting",
+        "Conversion tracking setup",
+        "Budget management and ongoing optimization",
+        "Monthly report with clear results"
+      ],
+      "steps": [
+        "Understand your goals and review the current setup",
+        "Build the campaigns and ads",
+        "Launch and monitor closely",
+        "Optimize and report on results"
+      ],
+      "faq": [
+        {
+          "q": "Do I need SEO and Google Ads together?",
+          "a": "Ads give faster visits, while SEO builds results that last. Many businesses use both, and I can help you choose the right balance."
+        },
+        {
+          "q": "What budget do I need?",
+          "a": "It depends on your industry and goals. After a quick review, I suggest a starting budget and adjust it based on results."
+        }
+      ]
+    },
+    "analyticsReporting": {
+      "name": "Analytics & Reporting",
+      "metaTitle": "Analytics & Reporting Services",
+      "metaDescription": "GA4 and Search Console setup with clear monthly reports, so you can see what is working and what to do next.",
+      "intro": "I set up your tracking correctly with GA4 and Search Console, then turn the data into clear reports that show what is working and what to do next.",
+      "includes": [
+        "Review of your current tracking",
+        "GA4 setup, events and conversions",
+        "Search Console connection and monitoring",
+        "Traffic and search ranking analysis",
+        "Monthly report with summary and recommendations",
+        "A call to explain the report when needed"
+      ],
+      "steps": [
+        "Review what is already set up",
+        "Fix and set up the tracking",
+        "Build the reports",
+        "Review the results and recommend next steps"
+      ],
+      "faq": [
+        {
+          "q": "How often will I get reports?",
+          "a": "Monthly by default, and we can agree on a different schedule if you need one."
+        },
+        {
+          "q": "Do I need technical knowledge to read the reports?",
+          "a": "No. Reports are written in simple language, with the key numbers first and clear next steps."
+        }
+      ]
+    },
+    "seoStrategy": {
+      "name": "SEO Strategy",
+      "metaTitle": "SEO Strategy Services",
+      "metaDescription": "Market and competitor analysis, keyword opportunities and a clear SEO roadmap with actionable priorities, built around your business goals.",
+      "intro": "A good SEO plan starts before any fix. I analyze your market and competitors, find the search opportunities worth targeting, and build a clear strategy with priorities you can act on.",
+      "includes": [
+        "Understanding your business and goals",
+        "Market and competitor analysis",
+        "Keyword research and search intent mapping",
+        "Finding content and ranking gaps",
+        "A prioritized roadmap with actionable steps",
+        "A tracking plan with clear KPIs"
+      ],
+      "steps": [
+        "Understand your business and goals",
+        "Analyze your market and competitors",
+        "Build the strategy and prioritize actions",
+        "Review and adjust based on results"
+      ],
+      "faq": [
+        {
+          "q": "Do I need a strategy before starting SEO work?",
+          "a": "Yes. A strategy shows where the real opportunities are, so your time and budget go to what actually moves results."
+        },
+        {
+          "q": "Will the strategy be ready to implement?",
+          "a": "Yes. It comes as a clear roadmap with priorities, which can be implemented with your team or with me."
+        }
+      ]
+    },
+    "internationalSeo": {
+      "name": "International SEO",
+      "metaTitle": "International SEO Services",
+      "metaDescription": "Multi-language and multi-market SEO with Hreflang setup and content localization, so the right pages reach the right audience in each country.",
+      "intro": "Reaching audiences in more than one country or language takes more than translation. I plan and optimize your site for each market, so the right pages appear to the right audience.",
+      "includes": [
+        "Review of the multi-language and multi-market site structure",
+        "Hreflang setup and checks",
+        "Content localization guidance",
+        "Keyword research for each market and language",
+        "Fixing duplicate content and indexing issues across versions",
+        "Tracking performance by country and language"
+      ],
+      "steps": [
+        "Review the current setup and target markets",
+        "Plan the structure and language targeting",
+        "Implement Hreflang and localization",
+        "Track results by market and improve"
+      ],
+      "faq": [
+        {
+          "q": "Is translating my website enough?",
+          "a": "No. Each market has its own search habits, keywords and competitors, so content needs to be localized, not just translated."
+        },
+        {
+          "q": "What is Hreflang?",
+          "a": "It is a signal that tells search engines which language and country version of a page to show to each visitor."
         }
       ]
     }

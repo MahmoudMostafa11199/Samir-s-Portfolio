@@ -1,5 +1,6 @@
 import ContactBand from '@/components/shared/ContactBand';
 import { Button } from '@/components/ui/Button';
+import Faq from '@/components/ui/Faq';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { routing } from '@/i18n/routing';
 import { buildMetadata } from '@/utils/seo';
@@ -104,18 +105,7 @@ export default async function ServicesPage({ params }: Props) {
         <SectionHeading eyebrow={s('name')} title={p('faq')} />
         <div className="mt-6 divide-y divide-line border-y border-line">
           {faq.map((item) => (
-            <details key={item.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium [&::-webkit-details-marker]:hidden">
-                {item.q}
-                <span
-                  aria-hidden
-                  className="text-2xl leading-none text-accent transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 max-w-3xl text-muted">{item.a}</p>
-            </details>
+            <Faq key={item.q} question={item.q} answer={item.a} />
           ))}
         </div>
       </section>

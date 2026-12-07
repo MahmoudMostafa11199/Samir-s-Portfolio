@@ -5,11 +5,13 @@ import { Link } from '@/i18n/navigation';
 
 const services = [
   'technicalSeo',
+  'seoStrategy',
   'onPageSeo',
+  'internationalSeo',
   'linkBuilding',
+  'analyticsReporting',
   'contentStrategy',
   'googleAds',
-  'analytics',
 ] as const;
 
 export default async function ServicesSection() {
