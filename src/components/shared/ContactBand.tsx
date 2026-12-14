@@ -1,10 +1,11 @@
-import { contactLinks } from '@/utils/constants';
+import { getContactHrefs } from '@/utils/helpers';
 import { getTranslations } from 'next-intl/server';
 
 const channels = ['whatsapp', 'email', 'linkedin'] as const;
 
 export default async function ContactBand() {
   const t = await getTranslations('ContactBand');
+  const hrefs = await getContactHrefs();
 
   return (
     <section className="border-y border-divider bg-band px-5 py-16 text-center md:px-12 md:py-19.5">
@@ -17,7 +18,7 @@ export default async function ContactBand() {
         {channels.map((key) => (
           <a
             key={key}
-            href={contactLinks[key]}
+            href={hrefs[key]}
             {...(key !== 'email' && {
               target: '_blank',
               rel: 'noopener noreferrer',

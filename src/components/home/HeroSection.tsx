@@ -2,23 +2,38 @@ import { ArrowRightIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { Button } from '../ui/Button';
+import { SettingType } from '@/types/setting';
 
-export default async function HeroSection() {
+type Props = {
+  data: SettingType | null;
+};
+
+export default async function HeroSection({ data }: Props) {
   const t = await getTranslations('Hero');
+
+  const photo = data?.photoUrl ?? '/images/samir.webp';
 
   return (
     <section className="grid-bg overflow-hidden pt-18 pb-20 md:pt-26 md:pb-28">
       <div className="container grid grid-cols-1 items-center gap-16 md:grid-cols-[7fr_5fr]">
         <div>
-          <p className="eyebrow">{t('eyebrow')}</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-green-700 dark:text-green-400">
+            {data?.tagline.map((word, i) => (
+              <span key={word}>
+                {i > 0 && <span className="opacity-40"> • </span>}
+                {word}
+              </span>
+            ))}
+          </p>
+
           <h1 className="mt-2 mb-3 text-[44px] leading-50px font-semibold tracking-[-2.5px] md:text-[60px] md:leading-16.5 rtl:tracking-normal">
-            {t('name')}
+            {data?.name ?? t('name')}
           </h1>
           <p className="mb-5 text-lg leading-7 text-accent md:text-xl">
-            {t('role')}
+            {data?.headline ?? t('role')}
           </p>
           <p className="mb-8 max-w-147.5 text-lg leading-7 text-muted">
-            {t('summary')}
+            {data?.summary ?? t('summary')}
           </p>
           <div className="flex flex-col items-stretch gap-4.5 md:flex-row md:items-center md:gap-7">
             <Button
@@ -44,7 +59,7 @@ export default async function HeroSection() {
           <div className="absolute size-110 rounded-full blur-[18px] bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_24%,transparent),transparent_68%)]" />
           <div className="relative z-10 h-93.75 w-75 overflow-hidden md:h-100 md:w-[320px]">
             <Image
-              src="/images/samir.webp"
+              src={photo}
               alt={t('photoLabel')}
               className="object-cover rounded-md"
               fill
@@ -53,18 +68,18 @@ export default async function HeroSection() {
           </div>
           <div className="absolute inset-e-0 top-1 z-20 flex max-w-38.75 flex-col rounded-[10px] border border-line bg-card px-4 py-3 md:-inset-e-2">
             <strong className="mono text-xl sm:text-2xl leading-tight font-medium text-accent">
-              300%
+              {data?.stats.at(1)?.value}
             </strong>
             <span className="mt-1 text-[11px] sm:text-xs leading-4 text-muted">
-              {t('statTraffic')}
+              {data?.stats.at(1)?.label}
             </span>
           </div>
           <div className="absolute inset-s-0 bottom-1 z-20 flex max-w-38.75 flex-col rounded-[10px] border border-line bg-card px-4 py-3 md:-inset-s-1">
             <strong className="mono text-xl sm:text-2xl leading-tight font-medium text-accent">
-              6+
+              {data?.stats.at(0)?.value}
             </strong>
             <span className="mt-1 text-[11px] sm:text-xs leading-4 text-muted">
-              {t('statExperience')}
+              {data?.stats.at(0)?.label}
             </span>
           </div>
         </div>

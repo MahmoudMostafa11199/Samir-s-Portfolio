@@ -1,11 +1,14 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Chip } from '../ui/Chip';
-
-const tools = ['Google Search Console', 'SEMrush', 'Ahrefs', 'GA4'];
+import { getTools } from '@/libs/apiSkills';
 
 export default async function ToolsSection() {
+  const locale = await getLocale();
   const t = await getTranslations('HomeSections');
+
+  const tools = await getTools(locale);
+
 
   return (
     <section className="container pt-18 pb-8 md:pt-24">
@@ -13,7 +16,7 @@ export default async function ToolsSection() {
 
       <div className="mt-6 flex flex-wrap gap-3">
         {tools.map((tool) => (
-          <Chip key={tool}>{tool}</Chip>
+          <Chip key={tool.name}>{tool.name}</Chip>
         ))}
       </div>
     </section>

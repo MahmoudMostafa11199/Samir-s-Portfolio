@@ -1,56 +1,28 @@
-import { contactLinks } from '@/utils/constants';
+import { getSiteSettings } from '@/libs/apiSetting';
+import { getContactHrefs } from '@/utils/helpers';
 import { buildMetadata } from '@/utils/seo';
 import {
   ArrowRightIcon,
   BriefcaseBusinessIcon,
   ClockIcon,
   LinkIcon,
-  LucideIcon,
   MailIcon,
   MapPinIcon,
   MessageCircleIcon,
+  type LucideIcon,
 } from 'lucide-react';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 type Props = { params: Promise<{ locale: string }> };
 
-const methods: {
+type Method = {
   key: 'whatsapp' | 'email' | 'linkedin' | 'other';
   icon: LucideIcon;
-  value: string;
+  value: string | null;
   href: string;
   external: boolean;
-}[] = [
-  {
-    key: 'whatsapp',
-    icon: MessageCircleIcon,
-    value: '+20 10 95909790',
-    href: contactLinks.whatsapp,
-    external: true,
-  },
-  {
-    key: 'email',
-    icon: MailIcon,
-    value: 'samirelshahat80@gmail.com',
-    href: contactLinks.email,
-    external: false,
-  },
-  {
-    key: 'linkedin',
-    icon: BriefcaseBusinessIcon,
-    value: 'Samir Mustafa',
-    href: contactLinks.linkedin,
-    external: true,
-  },
-  {
-    key: 'other',
-    icon: LinkIcon,
-    value: '[account link]',
-    href: '#',
-    external: true,
-  },
-];
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -71,6 +43,46 @@ export default async function Contact({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations('ContactPage');
+
+  const [data, hrefs] = await Promise.all([
+    getSiteSettings(),
+    getContactHrefs(),
+  ]);
+
+  const allMethods: Method[] = [
+    {
+      key: 'whatsapp',
+      icon: MessageCircleIcon,
+      value: data?.whatsapp
+        ? `+${data.whatsapp.replace(/\D/g, '')}`
+        : '+20 10 95909790',
+      href: hrefs.whatsapp,
+      external: true,
+    },
+    {
+      key: 'email',
+      icon: MailIcon,
+      value: data?.email ?? 'samirelshahat80@gmail.com',
+      href: hrefs.email,
+      external: false,
+    },
+    {
+      key: 'linkedin',
+      icon: BriefcaseBusinessIcon,
+      value: data?.name_en ?? 'Samir Mustafa',
+      href: hrefs.linkedin,
+      external: true,
+    },
+    {
+      key: 'other',
+      icon: LinkIcon,
+      value: data?.other ? (data.name_en ?? 'Samir Mustafa') : null,
+      href: hrefs.other,
+      external: true,
+    },
+  ]
+  
+  const methods = allMethods.filter((m) => m.value);
 
   return (
     <>

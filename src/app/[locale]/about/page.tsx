@@ -35,7 +35,7 @@ export default async function About({ params }: Props) {
       {/* Experience */}
       <ExperienceSection />
 
-      {/* Skills */}
+      {/* Skills and Tools*/}
       <SkillSection />
 
       {/* Education and certifications */}

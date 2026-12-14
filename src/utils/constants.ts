@@ -3,7 +3,7 @@ import { CaseStudy } from '@/types/case-studies';
 
 export const PAGE_LINKS: { key: string; href: string }[] = [
   { key: 'home', href: '/' },
-  { key: 'services', href: '#services' },
+  { key: 'services', href: '/#services' },
   { key: 'about', href: '/about' },
   { key: 'caseStudies', href: '/caseStudies' },
   { key: 'blog', href: '/blog' },
@@ -14,6 +14,7 @@ export const contactLinks = {
   whatsapp: 'https://wa.me/+201095909790',
   email: 'mailto:samirelshahat80@gmail.com',
   linkedin: 'https://www.linkedin.com/in/samirmustafa10',
+  other: 'https://www.instagram.com/samirmustafa59',
 } as const;
 
 export const placeholderCases: CaseStudy[] = Array.from(

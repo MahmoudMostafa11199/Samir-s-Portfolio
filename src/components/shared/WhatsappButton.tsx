@@ -1,13 +1,13 @@
-import { contactLinks } from '@/utils/constants';
-import { MessageCircle } from 'lucide-react';
+import { getContactHrefs } from '@/utils/helpers';
 import { getTranslations } from 'next-intl/server';
 
 export default async function WhatsappButton() {
   const t = await getTranslations('WhatsappButton');
+  const { whatsapp } = await getContactHrefs();
 
   return (
     <a
-      href={`${contactLinks.whatsapp}?text=${encodeURIComponent(t('message'))}`}
+      href={`${whatsapp}?text=${encodeURIComponent(t('message'))}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t('label')}

@@ -1,15 +1,30 @@
+import { getSiteSettings } from '@/libs/apiSetting';
+import { localizeSiteSettings } from '@/utils/helpers';
 import { ArrowRightIcon } from 'lucide-react';
-import React from 'react';
-import { Chip } from '../ui/Chip';
-import { Button } from '../ui/Button';
+import { getLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import { getTranslations } from 'next-intl/server';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 
 const sectors = ['local', 'ecommerce', 'b2b'] as const;
 
 export default async function IntroSection() {
   const t = await getTranslations('AboutPage');
   const tSectors = await getTranslations('Sectors');
+  const locale = (await getLocale()) as 'en' | 'ar';
+
+  const data = await getSiteSettings();
+  const s = data ? localizeSiteSettings(data, locale) : null;
+
+  const photo = s?.photoUrl ?? '/images/samir.png';
+
+  const paragraph = s?.aboutLong.length
+    ? s.aboutLong
+    : [t('bio1'), t('bio2'), t('bio3')];
+
+  const industries = s?.industries.length
+    ? s.industries
+    : sectors.map((key) => tSectors(key));
 
   return (
     <section className="container grid grid-cols-1 items-center gap-14.5 py-17.5 md:grid-cols-[5fr_7fr] md:gap-22.5 md:py-24">
@@ -17,7 +32,7 @@ export default async function IntroSection() {
         <div className="absolute size-110 rounded-full blur-[18px] bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_24%,transparent),transparent_68%)]" />
         <div className="relative z-10 flex h-93.75 w-75 overflow-hidden md:h-100 md:w-[320px]">
           <Image
-            src="/images/samir.png"
+            src={photo}
             alt={t('photoLabel') || 'Samir’s photo'}
             fill
             className="object-cover rounded-md"
@@ -32,14 +47,14 @@ export default async function IntroSection() {
         </h1>
 
         <div className="space-y-4 text-[17px] leading-7 text-muted">
-          <p>{t('bio1')}</p>
-          <p>{t('bio2')}</p>
-          <p>{t('bio3')}</p>
+          {paragraph.map((text, i) => (
+            <p key={i}>{text}</p>
+          ))}
         </div>
 
         <div className="my-6.5 flex flex-wrap gap-2.5">
-          {sectors.map((key) => (
-            <Chip key={key}>{tSectors(key)}</Chip>
+          {industries.map((label) => (
+            <Chip key={label}>{label}</Chip>
           ))}
         </div>
 

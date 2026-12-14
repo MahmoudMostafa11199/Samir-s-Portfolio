@@ -12,6 +12,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: process.env.NEXT_PUBLIC_SUPABASE_HOSTNAME!,
+        pathname: '/storage/v1/object/public/**',
+      },
+    ],
+  },
 };
 
 const withNextIntl = createNextIntlPlugin();

@@ -22,26 +22,26 @@
   },
 
   "Hero": {
-    "eyebrow": "Global SEO",
+    "eyebrow": "SEO • Strategy • GEO",
     "name": "Samir Mustafa",
-    "role": "Search Engine Optimization Specialist",
-    "summary": "Data-driven SEO strategies that lift organic visibility and drive steady growth.",
+    "role": "Search Engine Optimization & Organic Growth Specialist",
+    "summary": "I help businesses improve their visibility in search engines and reach the right customers through data-driven SEO strategies that combine technical analysis, content and an understanding of business goals.",
     "primaryCta": "View my work",
     "secondaryCta": "Contact me",
     "photoLabel": "Portrait of Samir Mustafa, SEO specialist",
-    "statTraffic": "organic traffic growth",
+    "statTraffic": "Different markets",
     "statExperience": "years of experience"
   },
 
   "Stats": {
     "years": "Years of experience",
-    "traffic": "Organic traffic increase",
-    "projects": "Projects delivered"
+    "traffic": "Different markets",
+    "projects": "Completed projects"
   },
 
   "HomeAbout": {
-    "eyebrow": "About",
-    "title": "Digital marketing that turns data into growth",
+    "eyebrow": "About Me",
+    "title": "Search Engine Optimization with a Holistic Vision",
     "body": "I build search strategies that combine technical precision with creativity, from technical audits and on-page work to link building and content, so both search engines and people are satisfied.",
     "more": "More about me"
   },
@@ -531,26 +531,26 @@
   "ContactPage": {
     "eyebrow": "Contact",
     "title": "Let’s grow your search visibility",
-    "welcome": "[Welcome line]",
+    "welcome": "Whether you have a project or a question about SEO, send me a message and we will start with a clear step.",
     "whatsapp": "WhatsApp",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "other": "[Other account]",
+    "other": "Instagram",
     "connect": "Connect",
     "basedIn": "Egypt",
-    "replies": "[Replies within ..]"
+    "replies": "I usually reply within 24 hours"
   },
 
   "ContactBand": {
-    "title": "Let’s grow your search visibility",
-    "body": "[Short line]",
+    "title": "Ready to take your website's visibility to the next level?",
+    "body": "Whether you want to improve your visibility on Google or increase your brand's presence on AI platforms, let's start with a practical step.",
     "whatsapp": "WhatsApp",
     "email": "Email",
     "linkedin": "LinkedIn"
   },
 
   "Footer": {
-    "line": "[Short line]",
+    "line": "SEO & Organic Growth",
     "copyright": "© 2026 Samir Mustafa",
     "linkedin": "LinkedIn",
     "whatsapp": "WhatsApp",
@@ -565,8 +565,8 @@
   "Meta": {
     "siteName": "Samir Mustafa",
     "homeTitle": "SEO Specialist, Global & International SEO",
-    "homeDescription": "SEO specialist with 6+ years of experience in global and international SEO. Technical SEO, content strategy and link building that grow organic traffic.",
-    "aboutDescription": "Meet Samir Mustafa, an SEO specialist with 6+ years of experience across local businesses, e-commerce and B2B SaaS.",
+    "homeDescription": "SEO specialist with 6+ years of experience in global and international SEO. Technical SEO, SEO strategy, link building and analytics that grow organic traffic.",
+    "aboutDescription": "Meet Samir Mustafa, an SEO specialist with 6+ years of experience working with e-commerce, services and SaaS companies, locally and internationally.",
     "contactDescription": "Get in touch with Samir Mustafa to grow your search visibility.",
     "caseStudiesDescription": "SEO case studies with measurable results in organic traffic, rankings and conversions.",
     "blogDescription": "Articles on technical SEO, content strategy and link building."
