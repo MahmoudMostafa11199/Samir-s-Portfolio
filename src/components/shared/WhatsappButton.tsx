@@ -14,7 +14,7 @@ export default async function WhatsappButton() {
       className="fixed bottom-5 left-5 z-50 flex size-14 items-center justify-center rounded-full bg-accent shadow-lg transition-transform duration-200 hover:scale-105"
     >
       <svg
-        className="relative z-10 h-7 w-7 fill-current transition-transform duration-200 group-hover:scale-110"
+        className="relative z-10 h-7 w-7 fill-white transition-transform duration-200 group-hover:scale-110"
         viewBox="0 0 24 24"
         aria-hidden="true"
       >
