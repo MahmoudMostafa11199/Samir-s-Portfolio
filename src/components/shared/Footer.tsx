@@ -11,7 +11,7 @@ export default async function Footer() {
 
   return (
     <footer className="border-t border-divider bg-page">
-      <div className="mx-auto grid max-w-336 grid-cols-1 gap-5.5 px-5 py-8.5 text-[13px] text-muted md:min-h-28 md:grid-cols-3 md:items-center md:px-12 md:py-0">
+      <div className="mx-auto grid max-w-336 grid-cols-2 items-center gap-x-4 gap-y-5.5 px-5 py-8.5 text-[13px] text-muted md:min-h-28 md:grid-cols-3 md:gap-5.5 md:px-12 md:py-0">
         <div className="flex items-center gap-1">
           <span className="origin-left scale-[.8] rtl:origin-right">
             <Logo />
@@ -19,9 +19,9 @@ export default async function Footer() {
           <span>{t('line')}</span>
         </div>
 
-        <span className="md:text-center">{t('copyright')}</span>
+        <p className="text-end md:text-center">{t('copyright')}</p>
 
-        <div className="flex gap-5.5 md:justify-end">
+        <div className="col-span-2 flex flex-wrap justify-center gap-x-5.5 gap-y-2 md:col-span-1 md:justify-end">
           {channels.map((key) => (
             <a
               key={key}
