@@ -1,33 +1,60 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Chip } from '../ui/Chip';
 import { SectionHeading } from '../ui/SectionHeading';
+import { getSkillsAndTools } from '@/libs/apiSkills';
 
+// TEMP fallback: remove when the site is improved
 const skillKeys = [
   'technicalSeo',
+  'seoStrategy',
   'onPageSeo',
+  'internationalSeo',
   'linkBuilding',
+  'analytics',
+  'geo',
   'contentStrategy',
   'googleAds',
-  'analytics',
   'globalSeo',
   'ranking',
   'sem',
+  'socialMedia',
+  'copywriting',
 ] as const;
-const tools = ['Google Search Console', 'SEMrush', 'Ahrefs', 'GA4'];
+
+const fallbackTools = [
+  'Google Search Console',
+  'GA4',
+  'Ahrefs',
+  'SEMrush',
+  'Screaming Frog',
+  'Looker Studio',
+];
 
 export default async function SkillSection() {
   const t = await getTranslations('AboutPage');
+  const locale = await getLocale();
+
+  const { skills, tools } = await getSkillsAndTools(locale);
+
+  const skillList = skills.length
+    ? skills
+    : skillKeys.map((key) => t(`skills.${key}`));
+  const toolList = tools.length ? tools : fallbackTools;
 
   return (
     <section className="container py-18 md:py-24">
       <SectionHeading eyebrow={t('skillsEyebrow')} title={t('skillsTitle')} />
+
+      {/* Skills */}
       <div className="mt-6.5 flex flex-wrap gap-2.5">
-        {skillKeys.map((key) => (
-          <Chip key={key}>{t(`skills.${key}`)}</Chip>
+        {skillList.map((key) => (
+          <Chip key={key}>{key}</Chip>
         ))}
       </div>
+
+      {/* Tools */}
       <div className="mt-6.5 flex flex-wrap gap-2.5">
-        {tools.map((tool) => (
+        {toolList.map((tool) => (
           <Chip key={tool}>{tool}</Chip>
         ))}
       </div>

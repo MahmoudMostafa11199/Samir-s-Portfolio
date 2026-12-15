@@ -18,3 +18,24 @@ export const getTools = async (locale: string) => {
 
   return tools ?? [];
 };
+
+//
+export const getSkillsAndTools = async (locale: string) => {
+  const { data, error } = await supabase
+    .from('skills')
+    .select('name_en, name_ar, kind')
+    .eq('published', true)
+    .order('created_at');
+
+  if (error) console.error(error);
+
+  const skills: string[] = [];
+  const tools: string[] = [];
+
+  for (const item of data ?? []) {
+    const name = locale === 'ar' ? item.name_ar || item.name_en : item.name_en;
+    (item.kind === 'tool' ? tools : skills).push(name);
+  }
+
+  return { skills, tools };
+};

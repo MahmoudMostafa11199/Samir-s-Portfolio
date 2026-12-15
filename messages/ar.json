@@ -498,14 +498,19 @@
     "skillsTitle": "المهارات والأدوات",
     "skills": {
       "technicalSeo": "السيو التقني",
-      "onPageSeo": "تحسين الصفحات",
+      "seoStrategy": "بناء استراتيجية SEO",
+      "onPageSeo": "السيو الداخلي",
+      "internationalSeo": "السيو الدولي",
       "linkBuilding": "بناء الروابط",
+      "analytics": "التحليلات والتقارير",
+      "geo": "GEO",
       "contentStrategy": "استراتيجية المحتوى",
       "googleAds": "إعلانات جوجل",
-      "analytics": "التحليلات والتقارير",
       "globalSeo": "السيو العالمي",
       "ranking": "ترتيب محركات البحث",
-      "sem": "التسويق عبر محركات البحث"
+      "sem": "التسويق عبر محركات البحث",
+      "socialMedia": "التسويق عبر وسائل التواصل الاجتماعي",
+      "copywriting": "كتابة محتوى SEO"
     },
     "education": {
       "eyebrow": "التعليم",

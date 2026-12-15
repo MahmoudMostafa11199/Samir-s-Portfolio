@@ -499,14 +499,19 @@
     "skillsTitle": "Skills & tools",
     "skills": {
       "technicalSeo": "Technical SEO",
+      "seoStrategy": "SEO Strategy",
       "onPageSeo": "On-Page SEO",
+      "internationalSeo": "International SEO",
       "linkBuilding": "Link Building",
+      "analytics": "Analytics & Reporting",
+      "geo": "GEO",
       "contentStrategy": "Content Strategy",
       "googleAds": "Google Ads",
-      "analytics": "Analytics & Reporting",
       "globalSeo": "Global SEO",
       "ranking": "Search Engine Ranking",
-      "sem": "SEM"
+      "sem": "SEM",
+      "socialMedia": "Social Media Marketing",
+      "copywriting": "SEO Copywriting"
     },
 
     "education": {
