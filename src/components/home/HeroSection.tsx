@@ -2,10 +2,10 @@ import { ArrowRightIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { Button } from '../ui/Button';
-import { SettingType } from '@/types/setting';
+import { Setting } from '@/types/setting';
 
 type Props = {
-  data: SettingType | null;
+  data: Setting | null;
 };
 
 export default async function HeroSection({ data }: Props) {

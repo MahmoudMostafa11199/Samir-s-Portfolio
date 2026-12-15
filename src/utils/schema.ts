@@ -24,6 +24,7 @@ export function buildPersonSchema(locale: 'en' | 'ar') {
       'https://www.linkedin.com/in/samirmustafa10',
       'https://wa.me/+201095909790',
       'mailto:samirelshahat80@gmail.com',
+      'https://www.instagram.com/samirmustafa59',
     ],
   };
 }

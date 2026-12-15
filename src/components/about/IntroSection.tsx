@@ -5,8 +5,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
-
-const sectors = ['local', 'ecommerce', 'b2b'] as const;
+import { sectors } from '@/utils/constants';
 
 export default async function IntroSection() {
   const t = await getTranslations('AboutPage');

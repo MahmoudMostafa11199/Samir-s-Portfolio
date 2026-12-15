@@ -1,14 +1,19 @@
-import { SettingType } from '@/types/setting';
+import { Setting, Stat } from '@/types/setting';
+import { getTranslations } from 'next-intl/server';
 
 type Props = {
-  data: SettingType| null;
+  data: Setting | null;
 };
 
 export default async function StatsSection({ data }: Props) {
+  const t = await getTranslations('Stats');
+
+  const stats = data?.stats.length ? data.stats : (t.raw('items') as Stat[]);
+
   return (
     <section className="border-y border-divider bg-band">
       <div className="container grid grid-cols-1 py-3 md:grid-cols-3 md:py-9.25">
-        {data.stats.map(({ label, value }) => (
+        {stats.map(({ label, value }) => (
           <div
             key={label}
             className="flex flex-col border-b border-line py-6 text-center last:border-b-0 md:border-b-0 md:border-e md:py-0 md:last:border-e-0"

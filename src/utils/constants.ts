@@ -17,6 +17,8 @@ export const contactLinks = {
   other: 'https://www.instagram.com/samirmustafa59',
 } as const;
 
+export const sectors = ['services', 'ecommerce', 'saas'] ;
+
 export const placeholderCases: CaseStudy[] = Array.from(
   { length: 6 },
   (_, index) => ({

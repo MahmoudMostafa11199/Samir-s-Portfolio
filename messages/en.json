@@ -34,9 +34,20 @@
   },
 
   "Stats": {
-    "years": "Years of experience",
-    "traffic": "Different markets",
-    "projects": "Completed projects"
+    "items": [
+      {
+        "label": "Years of experience",
+        "value": "+6"
+      },
+      {
+        "label": "Different markets",
+        "value": "9"
+      },
+      {
+        "label": "Completed projects",
+        "value": "+50"
+      }
+    ]
   },
 
   "HomeAbout": {
@@ -47,9 +58,9 @@
   },
 
   "Sectors": {
-    "local": "Local businesses",
+    "services": "Services",
     "ecommerce": "E-commerce",
-    "b2b": "B2B SaaS"
+    "saas": "SaaS"
   },
 
   "Services": {

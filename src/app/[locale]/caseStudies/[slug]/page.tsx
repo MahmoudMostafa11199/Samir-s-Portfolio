@@ -69,7 +69,15 @@ export default async function Page({ params }: Props) {
         <ResultsSection />
 
         {/* Client quote */}
-        <QuoteCard />
+        <QuoteCard
+          item={{
+            id: item.slug,
+            quote: '[Client quote]',
+            author: '[Name]',
+            role: '[Role]',
+            company: '[Company]',
+          }}
+        />
 
         {/* Next case */}
         <NextLink

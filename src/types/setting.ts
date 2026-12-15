@@ -1,4 +1,4 @@
-export type Stat = {
+export type StatType = {
   value: string;
   label_en: string;
   label_ar: string;
@@ -20,7 +20,7 @@ export type SiteSettingsType = {
   about_long_ar?: string;
   industries_en: string[];
   industries_ar: string[];
-  stats: Stat[];
+  stats: StatType[];
   whatsapp?: string;
   email?: string;
   linkedin?: string;
@@ -30,7 +30,9 @@ export type SiteSettingsType = {
   updated_at: string;
 };
 
-export type SettingType = {
+export type Stat = { value: string; label: string };
+
+export type Setting = {
   name: string;
   headline: string;
   tagline: string[];
@@ -38,7 +40,7 @@ export type SettingType = {
   aboutShort: string;
   aboutLong: string[];
   industries: string[];
-  stats: { value: string; label: string }[];
+  stats: Stat[];
   whatsapp: string | null;
   email: string | null;
   linkedin: string | null;

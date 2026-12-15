@@ -2,14 +2,20 @@ import { getTranslations } from 'next-intl/server';
 import { ArrowRightIcon } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
-import { SettingType } from '@/types/setting';
+import { Setting } from '@/types/setting';
+import { sectors } from '@/utils/constants';
 
 type Props = {
-  data: SettingType| null;
+  data: Setting | null;
 };
 
 export default async function AboutSection({ data }: Props) {
   const t = await getTranslations('HomeAbout');
+  const tSectors = await getTranslations('Sectors');
+
+  const industries = data?.industries.length
+    ? data?.industries
+    : sectors.map((key) => tSectors(key));
 
   return (
     <section className="container grid grid-cols-1 gap-14.5 py-18 md:grid-cols-2 md:items-center md:gap-22.5 md:py-24">
@@ -21,10 +27,12 @@ export default async function AboutSection({ data }: Props) {
       </div>
 
       <div>
-        <p className="text-[17px] leading-7 text-muted">{data.aboutShort}</p>
+        <p className="text-[17px] leading-7 text-muted">
+          {data?.aboutShort ?? t('body')}
+        </p>
 
         <div className="my-6.5 flex flex-wrap gap-2.5">
-          {data.industries.map((key) => (
+          {industries.map((key) => (
             <Chip key={key}>{key}</Chip>
           ))}
         </div>

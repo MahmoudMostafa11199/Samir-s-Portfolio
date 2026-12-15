@@ -1,5 +1,5 @@
 import { getSiteSettings } from '@/libs/apiSetting';
-import { SettingType, SiteSettingsType } from '@/types/setting';
+import { Setting, SiteSettingsType } from '@/types/setting';
 import { contactLinks } from './constants';
 
 type Locale = 'ar' | 'en';
@@ -7,7 +7,7 @@ type Locale = 'ar' | 'en';
 export const localizeSiteSettings = (
   data: SiteSettingsType,
   locale: Locale,
-): SettingType => {
+): Setting => {
   return {
     name: data[`name_${locale}`] ?? '',
     headline: data[`headline_${locale}`] ?? '',
