@@ -1,19 +1,26 @@
+import { Setting } from '@/types/setting';
+
 const SITE_URL =
   process.env.NEXT_PUBLIC_DOMAIN_URL ?? 'https://samir-elshahat.vercel.app';
 
-export function buildPersonSchema(locale: 'en' | 'ar') {
+export function buildPersonSchema(
+  locale: 'en' | 'ar',
+  settings: Setting | null,
+) {
+  const ar = locale === 'ar';
+
   return {
     '@context': 'https://schema.org',
 
     '@type': 'Person',
 
-    name: locale === 'ar' ? 'سمير مصطفى' : 'Samir Mustafa',
+    name: settings?.name || (ar ? 'سمير مصطفى' : 'Samir Mustafa'),
 
-    jobTitle: locale === 'ar' ? 'أخصائي SEO' : 'SEO Specialist',
+    jobTitle: settings?.headline || (ar ? 'أخصائي SEO' : 'SEO Specialist'),
 
     url: `${SITE_URL}/${locale}`,
 
-    image: `${SITE_URL}/samir.webp`,
+    image: settings?.photoUrl || `${SITE_URL}/images/samir.webp`,
 
     worksFor: {
       '@type': 'Organization',
@@ -21,10 +28,8 @@ export function buildPersonSchema(locale: 'en' | 'ar') {
     },
 
     sameAs: [
-      'https://www.linkedin.com/in/samirmustafa10',
-      'https://wa.me/+201095909790',
-      'mailto:samirelshahat80@gmail.com',
-      'https://www.instagram.com/samirmustafa59',
+      settings?.linkedin || 'https://www.linkedin.com/in/samirmustafa10',
+      settings?.other || 'https://www.instagram.com/samirmustafa59',
     ],
   };
 }

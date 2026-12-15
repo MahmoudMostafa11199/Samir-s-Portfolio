@@ -42,7 +42,7 @@ export default async function Home({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={buildPersonSchema(locale as 'en' | 'ar')} />
+      <JsonLd data={buildPersonSchema(locale as 'en' | 'ar', siteSettings)} />
 
       <HeroSection data={siteSettings} />
 
