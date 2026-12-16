@@ -39,8 +39,8 @@ export function Button({
       <Link
         href={to}
         className={classes}
-        // // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        // {...(props as any)}
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        {...(props as any)}
       >
         {children}
       </Link>

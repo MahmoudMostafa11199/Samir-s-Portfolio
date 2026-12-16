@@ -159,7 +159,7 @@ export default function Navbar() {
 
           <div className="mt-4 flex items-center justify-between border-t border-divider py-4">
             <span className="text-sm text-muted">{t('theme')}</span>
-            <ThemeButton className='border border-line' />
+            <ThemeButton className="border border-line" />
           </div>
 
           <Button
