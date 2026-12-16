@@ -28,8 +28,8 @@ export default async function IntroSection() {
   return (
     <section className="container grid grid-cols-1 items-center gap-14.5 py-17.5 md:grid-cols-[5fr_7fr] md:gap-22.5 md:py-24">
       <div className="relative flex h-102.5 w-full items-center justify-center md:h-110 md:w-105">
-        <div className="absolute size-110 rounded-full blur-[18px] bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_24%,transparent),transparent_68%)]" />
-        <div className="relative z-10 flex h-93.75 w-75 overflow-hidden md:h-100 md:w-[320px]">
+        <div className="absolute aspect-square w-full rounded-full blur-[18px] bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_24%,transparent),transparent_68%)] md:w-110" />
+        <div className="relative z-10 flex h-93.75 w-75 md:h-100 md:w-[320px]">
           <Image
             src={photo}
             alt={t('photoLabel') || 'Samir’s photo'}
