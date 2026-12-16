@@ -2,13 +2,13 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Chip } from '../ui/Chip';
 import { getTools } from '@/libs/apiSkills';
+import { Locale } from '@/types/types';
 
 export default async function ToolsSection() {
-  const locale = await getLocale();
+  const locale = (await getLocale()) as Locale;
   const t = await getTranslations('HomeSections');
 
   const tools = await getTools(locale);
-
 
   return (
     <section className="container pt-18 pb-8 md:pt-24">

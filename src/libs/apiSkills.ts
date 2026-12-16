@@ -1,6 +1,7 @@
+import { Locale } from '@/types/types';
 import { supabase } from './supabase';
 
-export const getTools = async (locale: string) => {
+export const getTools = async (locale: Locale) => {
   const { data, error } = await supabase
     .from('skills')
     .select('name_en, name_ar')
@@ -20,7 +21,7 @@ export const getTools = async (locale: string) => {
 };
 
 //
-export const getSkillsAndTools = async (locale: string) => {
+export const getSkillsAndTools = async (locale: Locale) => {
   const { data, error } = await supabase
     .from('skills')
     .select('name_en, name_ar, kind')

@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Chip } from '../ui/Chip';
 import { SectionHeading } from '../ui/SectionHeading';
 import { getSkillsAndTools } from '@/libs/apiSkills';
+import { Locale } from '@/types/types';
 
 // TEMP fallback: remove when the site is improved
 const skillKeys = [
@@ -32,7 +33,7 @@ const fallbackTools = [
 
 export default async function SkillSection() {
   const t = await getTranslations('AboutPage');
-  const locale = await getLocale();
+  const locale = (await getLocale()) as Locale;
 
   const { skills, tools } = await getSkillsAndTools(locale);
 
