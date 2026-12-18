@@ -5,11 +5,11 @@ import Placeholder from '@/components/ui/Placeholder';
 import { routing } from '@/i18n/routing';
 import { placeholderPosts } from '@/utils/constants';
 import type { Metadata } from 'next';
-import {
-  getTranslations,
-  setRequestLocale
-} from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+
+//
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 

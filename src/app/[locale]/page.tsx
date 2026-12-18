@@ -17,6 +17,9 @@ import { buildMetadata } from '@/utils/seo';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
+//
+export const revalidate = 21600;
+
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
