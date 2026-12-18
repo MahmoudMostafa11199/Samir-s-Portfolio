@@ -1,4 +1,5 @@
 import { getSiteSettings } from '@/libs/apiSetting';
+import { Locale } from '@/types/types';
 import { getContactHrefs } from '@/utils/helpers';
 import { buildMetadata } from '@/utils/seo';
 import {
@@ -45,7 +46,7 @@ export default async function Contact({ params }: Props) {
   const t = await getTranslations('ContactPage');
 
   const [data, hrefs] = await Promise.all([
-    getSiteSettings(),
+    getSiteSettings(locale as Locale),
     getContactHrefs(),
   ]);
 
@@ -80,8 +81,8 @@ export default async function Contact({ params }: Props) {
       href: hrefs.other,
       external: true,
     },
-  ]
-  
+  ];
+
   const methods = allMethods.filter((m) => m.value);
 
   return (

@@ -11,7 +11,7 @@ import ToolsSection from '@/components/home/ToolsSection';
 import JsonLd from '@/components/seo/JsonLd';
 import ContactBand from '@/components/shared/ContactBand';
 import { getSiteSettings } from '@/libs/apiSetting';
-import { localizeSiteSettings } from '@/utils/helpers';
+import { Locale } from '@/types/types';
 import { buildPersonSchema } from '@/utils/schema';
 import { buildMetadata } from '@/utils/seo';
 import { Metadata } from 'next';
@@ -34,21 +34,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Home({ params }: Props) {
   const { locale } = await params;
-  const data = await getSiteSettings();
-
-  const siteSettings = data
-    ? localizeSiteSettings(data, locale as 'ar' | 'en')
-    : null;
+  const data = await getSiteSettings(locale as Locale);
 
   return (
     <>
-      <JsonLd data={buildPersonSchema(locale as 'en' | 'ar', siteSettings)} />
+      <JsonLd data={buildPersonSchema(locale as Locale, data)} />
 
-      <HeroSection data={siteSettings} />
+      <HeroSection data={data} />
 
-      <Stats data={siteSettings} />
+      <Stats data={data} />
 
-      <AboutSection data={siteSettings} />
+      <AboutSection data={data} />
 
       <ServicesSection />
 

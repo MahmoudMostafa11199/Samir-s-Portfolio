@@ -1,28 +1,27 @@
 import { getSiteSettings } from '@/libs/apiSetting';
-import { localizeSiteSettings } from '@/utils/helpers';
+import { Locale } from '@/types/types';
+import { sectors } from '@/utils/constants';
 import { ArrowRightIcon } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
-import { sectors } from '@/utils/constants';
 
 export default async function IntroSection() {
   const t = await getTranslations('AboutPage');
   const tSectors = await getTranslations('Sectors');
-  const locale = (await getLocale()) as 'en' | 'ar';
+  const locale = (await getLocale()) as Locale;
 
-  const data = await getSiteSettings();
-  const s = data ? localizeSiteSettings(data, locale) : null;
+  const data = await getSiteSettings(locale);
 
-  const photo = s?.photoUrl ?? '/images/samir.png';
+  const photo = data?.photoUrl ?? '/images/samir.png';
 
-  const paragraph = s?.aboutLong.length
-    ? s.aboutLong
+  const paragraph = data?.aboutLong.length
+    ? data.aboutLong
     : [t('bio1'), t('bio2'), t('bio3')];
 
-  const industries = s?.industries.length
-    ? s.industries
+  const industries = data?.industries.length
+    ? data.industries
     : sectors.map((key) => tSectors(key));
 
   return (

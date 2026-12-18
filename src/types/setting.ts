@@ -34,6 +34,7 @@ export type Stat = { value: string; label: string };
 
 export type Setting = {
   name: string;
+  name_en: string;
   headline: string;
   tagline: string[];
   summary: string;
