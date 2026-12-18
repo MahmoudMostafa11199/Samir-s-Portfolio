@@ -1,38 +1,12 @@
 import { getSiteSettings } from '@/libs/apiSetting';
-import { Setting, SiteSettingsType } from '@/types/setting';
 import { contactLinks } from './constants';
 import { Locale } from '@/types/types';
-
-export const localizeSiteSettings = (
-  data: SiteSettingsType,
-  locale: Locale,
-): Setting => {
-  return {
-    name: data[`name_${locale}`] ?? '',
-    headline: data[`headline_${locale}`] ?? '',
-    tagline: data[`tagline_${locale}`] ?? [],
-    summary: data[`summary_${locale}`] ?? '',
-    aboutShort: data[`about_short_${locale}`] ?? '',
-    aboutLong: (data[`about_long_${locale}`] ?? '')
-      ?.split(/\r?\n\r?\n/)
-      .filter(Boolean),
-    industries: data[`industries_${locale}`] ?? [],
-    stats: data.stats.map((stat) => ({
-      value: stat.value,
-      label: stat[`label_${locale}`],
-    })),
-    whatsapp: data.whatsapp ?? null,
-    email: data.email ?? null,
-    linkedin: data.linkedin ?? null,
-    other: data.other ?? null,
-    phone: data.phone ?? null,
-    photoUrl: data.photo_url ?? null,
-  };
-};
+import { getLocale } from 'next-intl/server';
 
 //
 export const getContactHrefs = async () => {
-  const data = await getSiteSettings();
+  const locale = (await getLocale()) as Locale;
+  const data = await getSiteSettings(locale);
 
   return {
     whatsapp: data?.whatsapp
@@ -42,4 +16,28 @@ export const getContactHrefs = async () => {
     linkedin: data?.linkedin || contactLinks.linkedin,
     other: data?.other || contactLinks.other,
   };
+};
+
+// /-----------------------------------
+//
+export const formatMonthYear = (iso: string, locale: Locale) =>
+  new Intl.DateTimeFormat(locale === 'ar' ? 'ar-u-nu-latn' : 'en-US', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(iso));
+//
+export const formatPeriod = (
+  start: string,
+  end: string | null,
+  locale: Locale,
+) => {
+  const from = formatMonthYear(start, locale);
+  const to = end
+    ? formatMonthYear(end, locale)
+    : locale === 'ar'
+      ? 'حتى الآن'
+      : 'Present';
+
+  return `${from} – ${to}`;
 };
