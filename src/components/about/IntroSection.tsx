@@ -33,6 +33,9 @@ export default async function IntroSection() {
             src={photo}
             alt={t('photoLabel') || 'Samir’s photo'}
             fill
+            priority
+            fetchPriority="high"
+            sizes="(min-width: 768px) 320px, 300px"
             className="object-cover rounded-md"
           />
         </div>
