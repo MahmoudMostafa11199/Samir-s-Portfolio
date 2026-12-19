@@ -1,12 +1,17 @@
 import { placeholderCases } from '@/utils/constants';
 import { ArrowRightIcon } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import CaseCard from '../case-studies/CaseCard';
 import { Button } from '../ui/Button';
 import { SectionHeading } from '../ui/SectionHeading';
+import { Locale } from '@/types/types';
+import { getCaseStudies } from '@/libs/apiCaseStudies';
 
 export default async function CaseStudiesSection() {
   const t = await getTranslations('HomeSections');
+  const locale = (await getLocale()) as Locale;
+
+  const cases = await getCaseStudies(locale);
 
   return (
     <section className="container py-18 md:py-24">
@@ -26,8 +31,8 @@ export default async function CaseStudiesSection() {
       </div>
 
       <div className="grid grid-cols-1 gap-4.5 md:grid-cols-3">
-        {placeholderCases.slice(0, 3).map((item) => (
-          <CaseCard key={item.slug} item={item} />
+        {cases.slice(0, 3).map((item) => (
+          <CaseCard key={item.id} item={item} />
         ))}
       </div>
     </section>
