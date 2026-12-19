@@ -41,3 +41,19 @@ export const formatPeriod = (
 
   return `${from} – ${to}`;
 };
+
+// /-----------------------------------
+// Returns the text in the current locale
+export const pickLocalized = (
+  en: string | null,
+  ar: string | null,
+  locale: Locale,
+) => {
+  const value = locale === 'ar' ? ar?.trim() || en?.trim() : en?.trim();
+  return value ?? '';
+};
+// Returns a picker bound to one locale ( Use it when a file localizes many fields, so the locale is passed once.)
+export const createPicker = (locale: Locale) => {
+  return (en: string | null, ar: string | null) =>
+    pickLocalized(en, ar, locale);
+};
