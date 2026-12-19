@@ -1,4 +1,3 @@
-import { placeholderCases } from '@/utils/constants';
 import { ArrowRightIcon } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import CaseCard from '../case-studies/CaseCard';
