@@ -64,6 +64,8 @@ export default async function HeroSection({ data }: Props) {
               className="object-cover rounded-md"
               fill
               priority
+              fetchPriority="high"
+              sizes="(min-width: 768px) 320px, 300px"
             />
           </div>
           <div className="absolute inset-e-0 top-1 z-20 flex max-w-38.75 flex-col rounded-[10px] border border-line bg-card px-4 py-3 md:-inset-e-2">
