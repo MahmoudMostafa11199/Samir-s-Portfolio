@@ -1,6 +1,3 @@
-import { BlogPost } from '@/types/blog-post';
-import { CaseStudy } from '@/types/case-studies';
-
 export const PAGE_LINKS: { key: string; href: string }[] = [
   { key: 'home', href: '/' },
   { key: 'services', href: '/#services' },
@@ -17,18 +14,15 @@ export const contactLinks = {
   other: 'https://www.instagram.com/samirmustafa59',
 } as const;
 
-export const sectors = ['services', 'ecommerce', 'saas'] ;
+export const sectors = ['services', 'ecommerce', 'saas'];
 
-export const placeholderCases: CaseStudy[] = Array.from(
-  { length: 6 },
-  (_, index) => ({
-    slug: `case-${index + 1}`,
-    industry: '[Industry]',
-    title: '[Case study title]',
-    summary: '[One-line summary]',
-    result: '[+000% traffic]',
-  }),
-);
+export const placeholderCases = Array.from({ length: 6 }, (_, index) => ({
+  slug: `case-${index + 1}`,
+  industry: '[Industry]',
+  title: '[Case study title]',
+  summary: '[One-line summary]',
+  result: '[+000% traffic]',
+}));
 
 // About & Experiences
 export const roles = [
@@ -104,17 +98,14 @@ export const moreRoles = [
 ];
 
 // Blogs
-export const placeholderPosts: BlogPost[] = Array.from(
-  { length: 6 },
-  (_, index) => ({
-    slug: `post-${index + 1}`,
-    category: '[Category]',
-    title: '[Article title]',
-    excerpt: '[Short excerpt of the article]',
-    date: '2026-01-15',
-    minutes: 5,
-  }),
-);
+export const placeholderPosts = Array.from({ length: 6 }, (_, index) => ({
+  slug: `post-${index + 1}`,
+  category: '[Category]',
+  title: '[Article title]',
+  excerpt: '[Short excerpt of the article]',
+  date: '2026-01-15',
+  minutes: 5,
+}));
 
 //
 export const siteUrl =
