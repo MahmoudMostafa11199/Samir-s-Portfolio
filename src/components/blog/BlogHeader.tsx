@@ -1,10 +1,16 @@
 import { ArrowLeftIcon } from 'lucide-react';
-import { Button } from '../ui/Button';
-import { BlogPost } from '@/types/blog-post';
 import { getFormatter, getTranslations } from 'next-intl/server';
+import { Button } from '../ui/Button';
 
 type Props = {
-  post: BlogPost;
+  post: {
+    slug: string;
+    category: string;
+    title: string;
+    excerpt: string;
+    date: string;
+    minutes: number;
+  };
 };
 
 export default async function BlogHeader({ post }: Props) {

@@ -1,10 +1,15 @@
 import { ArrowLeftIcon } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { getTranslations } from 'next-intl/server';
-import { CaseStudy } from '@/types/case-studies';
 
 type Props = {
-  item: CaseStudy;
+  item: {
+    slug: string;
+    industry: string;
+    title: string;
+    summary: string;
+    result: string;
+  };
 };
 
 export default async function CaseHeader({ item }: Props) {

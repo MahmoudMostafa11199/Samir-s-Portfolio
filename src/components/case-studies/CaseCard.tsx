@@ -1,16 +1,25 @@
 import { useTranslations } from 'next-intl';
 import { ArrowRightIcon } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { CaseStudy } from '@/types/case-studies';
-import Image from 'next/image';
 
-export default function CaseCard({ item }: { item: CaseStudy }) {
+type Props = {
+  item: {
+    slug: string;
+    industry: string;
+    title: string;
+    summary: string;
+    result: string;
+  };
+};
+
+export default function CaseCard({ item }: Props) {
   const t = useTranslations('CaseCard');
 
   return (
     <article className="group relative overflow-hidden rounded-xl border border-line bg-card transition-colors duration-200 hover:border-accent">
       <div className="mono relative flex h-45 items-center justify-center border-b border-line bg-placeholder text-[13px] text-muted">
-        {item.imageMain ? (
+        {t('screenshot')}
+        {/* {item.imageMain ? (
           <Image
             src={item.imageMain}
             alt={item.slug}
@@ -19,7 +28,7 @@ export default function CaseCard({ item }: { item: CaseStudy }) {
           />
         ) : (
           t('screenshot')
-        )}
+        )} */}
       </div>
 
       <div className="p-5.5">

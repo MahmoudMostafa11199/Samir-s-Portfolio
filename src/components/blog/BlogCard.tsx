@@ -1,9 +1,19 @@
 import { Link } from '@/i18n/navigation';
-import { BlogPost } from '@/types/blog-post';
 import { ArrowRightIcon } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 
-export default function BlogCard({ post }: { post: BlogPost }) {
+type BlogCardProps = {
+  post: {
+    slug: string;
+    category: string;
+    title: string;
+    excerpt: string;
+    date: string;
+    minutes: number;
+  };
+};
+
+export default function BlogCard({ post }: BlogCardProps) {
   const t = useTranslations('Blog');
   const format = useFormatter();
 
