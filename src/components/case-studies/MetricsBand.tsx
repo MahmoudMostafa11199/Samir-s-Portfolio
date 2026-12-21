@@ -1,20 +1,18 @@
-import { getTranslations } from 'next-intl/server';
+import { Metric } from '@/types/case-studies';
 import MetricCell from './MatricCell';
 
-const metricKeys = ['traffic', 'keywords', 'conversions'] as const;
-const metricValues = ['[+000%]', '[00]', '[+00%]'];
+type Props = { metrics: Metric[] };
 
-export default async function MetricsBand() {
-  const t = await getTranslations('CaseDetail');
-
+export default function MetricsBand({ metrics }: Props) {
+  const cols = metrics.length === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3';
   return (
-    <section className="border-y border-divider bg-band">
-      <div className="container grid grid-cols-1 md:grid-cols-3">
-        {metricKeys.map((key, i) => (
+    <section className="border-y border-divider bg-band mb-2">
+      <div className={`container grid grid-cols-1 ${cols}`}>
+        {metrics.map((metric) => (
           <MetricCell
-            key={key}
-            value={metricValues[i]}
-            label={t(`metrics.${key}`)}
+            key={metric.value}
+            value={metric.value}
+            label={metric.label}
           />
         ))}
       </div>

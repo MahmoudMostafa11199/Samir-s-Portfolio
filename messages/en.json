@@ -437,23 +437,34 @@
 
   "CaseStudiesPage": {
     "eyebrow": "Case studies",
-    "title": "Results that speak",
-    "intro": "[Short intro]"
+    "title": "Measured search results",
+    "intro": "Search and analytics snapshots, with the source and reporting window beside every result.",
+    "projects": "{count} projects",
+    "evidence": "Search Console and GA4 evidence",
+    "listEyebrow": "Selected work",
+    "listTitle": "The figures, with their source"
   },
 
   "CaseDetail": {
     "back": "All case studies",
     "heroScreenshot": "[Hero screenshot]",
+    "testimonial": "Client testimonial",
     "metrics": {
       "traffic": "Organic traffic",
       "keywords": "Keywords on page 1",
       "conversions": "Conversions"
     },
     "meta": {
-      "client": "Client / Industry",
+      "clientIndustry": "Client / Industry",
       "role": "My role",
-      "duration": "Duration",
-      "tools": "Tools"
+      "period": "Period",
+      "source": "Source"
+    },
+    "story": {
+      "situation": "Situation",
+      "done": "What was done",
+      "result": "Result",
+      "pending": "Details pending verification."
     },
     "challenge": {
       "eyebrow": "Challenge",

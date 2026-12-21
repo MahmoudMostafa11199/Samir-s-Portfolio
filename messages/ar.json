@@ -436,23 +436,34 @@
 
   "CaseStudiesPage": {
     "eyebrow": "دراسات الحالة",
-    "title": "نتائج تتحدث عن نفسها",
-    "intro": "[مقدمة قصيرة]"
+    "title": "نتائج قابلة للقياس",
+    "intro": "لقطات من تقارير البحث والتحليلات، مع الفترة والمصدر بجوار كل نتيجة.",
+    "projects": "{count} مشروعًا",
+    "evidence": "بيانات من Search Console وGA4",
+    "listEyebrow": "مختارات من العمل",
+    "listTitle": "الأرقام مع مصدرها"
   },
 
   "CaseDetail": {
     "back": "كل دراسات الحالة",
     "heroScreenshot": "[لقطة الشاشة الرئيسية]",
+    "testimonial": "رأي العميل",
     "metrics": {
       "traffic": "الزيارات العضوية",
       "keywords": "كلمات في الصفحة الأولى",
       "conversions": "التحويلات"
     },
     "meta": {
-      "client": "العميل / المجال",
-      "role": "دوري",
-      "duration": "المدة",
-      "tools": "الأدوات"
+      "clientIndustry": "العميل / المجال",
+      "role": "الدور",
+      "period": "الفترة",
+      "source": "المصدر"
+    },
+    "story": {
+      "situation": "السياق",
+      "done": "ما تم تنفيذه",
+      "result": "النتيجة",
+      "pending": "التفاصيل قيد التحقق."
     },
     "challenge": {
       "eyebrow": "التحدي",

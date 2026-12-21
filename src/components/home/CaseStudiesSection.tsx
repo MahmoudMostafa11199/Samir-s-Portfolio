@@ -20,7 +20,7 @@ export default async function CaseStudiesSection() {
           title={t('caseStudiesTitle')}
         />
         <Button
-          to="/case-studies"
+          to="/caseStudies"
           variant="text"
           className="min-h-0 px-0 hover:gap-3"
         >

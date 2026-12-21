@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
+import { getImageUrl } from '@/utils/helpers';
 
 export default async function IntroSection() {
   const t = await getTranslations('AboutPage');
@@ -30,7 +31,7 @@ export default async function IntroSection() {
         <div className="absolute aspect-square w-full rounded-full blur-[18px] bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_24%,transparent),transparent_68%)] md:w-110" />
         <div className="relative z-10 flex h-93.75 w-75 md:h-100 md:w-[320px]">
           <Image
-            src={photo}
+            src={getImageUrl(photo, '/images/samir.webp')!}
             alt={t('photoLabel') || 'Samir’s photo'}
             fill
             priority

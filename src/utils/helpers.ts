@@ -1,5 +1,5 @@
 import { getSiteSettings } from '@/libs/apiSetting';
-import { contactLinks } from './constants';
+import { BUCKET, contactLinks, SUPABASE_URL } from './constants';
 import { Locale } from '@/types/types';
 import { getLocale } from 'next-intl/server';
 
@@ -45,8 +45,8 @@ export const formatPeriod = (
 // /-----------------------------------
 // Returns the text in the current locale
 export const pickLocalized = (
-  en: string | null,
-  ar: string | null,
+  en: string | null | undefined,
+  ar: string | null | undefined,
   locale: Locale,
 ) => {
   const value = locale === 'ar' ? ar?.trim() || en?.trim() : en?.trim();
@@ -57,3 +57,23 @@ export const createPicker = (locale: Locale) => {
   return (en: string | null, ar: string | null) =>
     pickLocalized(en, ar, locale);
 };
+// Safer alternative to passing en/ar by hand: the key can't be swapped, and it reads the _en / _ar columns straight off the row.
+export const pickField = <T extends Record<string, unknown>>(
+  row: T,
+  key: string,
+  locale: Locale,
+) =>
+  pickLocalized(
+    row[`${key}_en`] as string | null | undefined,
+    row[`${key}_ar`] as string | null | undefined,
+    locale,
+  );
+
+//
+export function getImageUrl(path?: string | null, fallback?: string | null) {
+  if (!path) return fallback;
+  if (/^https?:\/\//.test(path)) return path;
+
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}${clean}`;
+}

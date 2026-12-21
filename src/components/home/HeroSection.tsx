@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { Button } from '../ui/Button';
 import { Setting } from '@/types/setting';
+import { getImageUrl } from '@/utils/helpers';
 
 type Props = {
   data: Setting | null;
@@ -59,7 +60,7 @@ export default async function HeroSection({ data }: Props) {
           <div className="absolute size-110 rounded-full blur-[18px] bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_24%,transparent),transparent_68%)]" />
           <div className="relative z-10 h-93.75 w-75 overflow-hidden md:h-100 md:w-[320px]">
             <Image
-              src={photo}
+              src={getImageUrl(photo, '/images/samir.webp')!}
               alt={t('photoLabel')}
               className="object-cover rounded-md"
               fill

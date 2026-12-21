@@ -1,5 +1,7 @@
 import CaseList from '@/components/case-studies/CaseList';
 import ContactBand from '@/components/shared/ContactBand';
+import { getCaseStudies } from '@/libs/apiCaseStudies';
+import { Locale } from '@/types/types';
 import { buildMetadata } from '@/utils/seo';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -28,6 +30,7 @@ export default async function CaseStudies({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations('CaseStudiesPage');
+  const caseStudies = await getCaseStudies(locale as Locale);
 
   return (
     <>
@@ -38,10 +41,15 @@ export default async function CaseStudies({ params }: Props) {
             {t('title')}
           </h1>
           <p className="mt-4.5 text-lg text-muted">{t('intro')}</p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+            <span>{t('projects', { count: caseStudies.length })}</span>
+            <span>{t('evidence')}</span>
+          </div>
         </div>
       </section>
 
-      <CaseList />
+      <CaseList cases={caseStudies} />
 
       <ContactBand />
     </>

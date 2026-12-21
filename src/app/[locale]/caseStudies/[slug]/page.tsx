@@ -1,49 +1,60 @@
-import ApproachSection from '@/components/case-studies/ApproachSection';
 import CaseHeader from '@/components/case-studies/CaseHeader';
 import CaseMeta from '@/components/case-studies/CaseMeta';
-import ChallengeSection from '@/components/case-studies/ChallengeSection';
+import CaseStory from '@/components/case-studies/CaseStory';
 import MetricsBand from '@/components/case-studies/MetricsBand';
-import QuoteCard from '@/components/ui/QuoteCard';
-import ResultsSection from '@/components/case-studies/ResultsSection';
 import ContactBand from '@/components/shared/ContactBand';
+import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
 import NextLink from '@/components/ui/NextLink';
-import Placeholder from '@/components/ui/Placeholder';
+import QuoteCard from '@/components/ui/QuoteCard';
 import { routing } from '@/i18n/routing';
-import { placeholderCases } from '@/utils/constants';
+import { getCaseStudies } from '@/libs/apiCaseStudies';
+import { Locale } from '@/types/types';
+import { getImageUrl } from '@/utils/helpers';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 
 //
 export const revalidate = 43200;
 
-type Props = { params: Promise<{ locale: string; slug: string }> };
+type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
-export function generateStaticParams() {
-  return routing.locales.flatMap((locale) =>
-    placeholderCases.map(({ slug }) => ({ locale, slug })),
+export async function generateStaticParams() {
+  const params = await Promise.all(
+    routing.locales.map(async (locale) => {
+      const items = await getCaseStudies(locale);
+
+      return items.map(({ slug }) => ({ locale, slug }));
+    }),
   );
+
+  return params.flat();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const item = placeholderCases.find((c) => c.slug === slug);
+  const { locale, slug } = await params;
+  const cases = await getCaseStudies(locale);
+  const item = cases.find((c) => c.slug === slug);
 
-  return item ? { title: item.title } : {};
+  return item ? { title: item.title, description: item.summary } : {};
 }
 
 export default async function Page({ params }: Props) {
+  const t = await getTranslations('CaseDetail');
   const { locale, slug } = await params;
-
   setRequestLocale(locale);
 
-  const index = placeholderCases.findIndex((c) => c.slug === slug);
+  const cases = await getCaseStudies(locale);
+
+  const index = cases.findIndex((c) => c.slug === slug);
   if (index === -1) notFound();
 
-  const item = placeholderCases[index];
-  const next = placeholderCases[(index + 1) % placeholderCases.length];
+  const item = cases[index];
+  const next = cases[(index + 1) % cases.length];
 
-  const t = await getTranslations('CaseDetail');
+  const [heroImage] = item.images ?? [];
+  const imageUrl = getImageUrl(heroImage);
 
   return (
     <>
@@ -51,43 +62,93 @@ export default async function Page({ params }: Props) {
       <CaseHeader item={item} />
 
       {/* Quick results */}
-      <MetricsBand />
+      <MetricsBand metrics={item.metrics.slice(0, 4)} />
 
       {/* Meta */}
-      <CaseMeta />
+      <CaseMeta item={item} />
+
+      {/* Story */}
+      <CaseStory
+        blocks={[
+          { eyebrow: t('story.situation'), body: item.context },
+          { eyebrow: t('story.done'), body: item.role || t('story.pending') },
+          { eyebrow: t('story.result'), body: item.result },
+        ]}
+      />
 
       {/* Hero screenshot */}
-      <div className="container">
-        <Placeholder label={t('heroScreenshot')} />
-      </div>
+      <figure className="container mb-8">
+        {imageUrl ? (
+          <>
+            <Image
+              src={imageUrl}
+              alt={item.slug}
+              width={1920}
+              height={1000}
+              quality={90}
+              sizes="100vw"
+              className="h-auto w-full rounded-xl border border-line"
+            />
+            <figcaption className="mt-3 text-xs text-muted tracking-wider">
+              <bdi>
+                {item.sourceTool} · {item.period}
+              </bdi>
+            </figcaption>
+          </>
+        ) : (
+          <ImagePlaceholder className="aspect-video w-full text-foreground" />
+        )}
+      </figure>
+
+      {item.images?.length > 1 && (
+        <div className="container grid gap-4 md:grid-cols-2">
+          {item.images.slice(1).map((src) => (
+            <figure key={src}>
+              <Image
+                src={getImageUrl(src)!}
+                alt=""
+                width={1200}
+                height={700}
+                quality={85}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="h-auto w-full rounded-xl border border-line"
+              />
+            </figure>
+          ))}
+        </div>
+      )}
 
       <div className="container flex flex-col gap-20 pt-20 pb-20 md:gap-26 md:pt-26 md:pb-28">
         {/* Challenge */}
-        <ChallengeSection />
+        {/* <ChallengeSection /> */}
 
         {/* Approach */}
-        <ApproachSection />
+        {/* <ApproachSection /> */}
 
         {/* Results */}
-        <ResultsSection />
+        {/* <ResultsSection /> */}
 
         {/* Client quote */}
-        <QuoteCard
-          item={{
-            id: item.slug,
-            quote: '[Client quote]',
-            author: '[Name]',
-            role: '[Role]',
-            company: '[Company]',
-          }}
-        />
+        {item.testimonialQuote && (
+          <QuoteCard
+            item={{
+              id: item.id,
+              quote: item.testimonialQuote,
+              author: item.testimonialAuthor,
+              role: '',
+              company: '',
+            }}
+          />
+        )}
 
         {/* Next case */}
-        <NextLink
-          href={`/caseStudies/${next.slug}`}
-          title={next.title}
-          eyebrow={t('next.eyebrow')}
-        />
+        {cases.length > 1 && (
+          <NextLink
+            href={`/caseStudies/${next.slug}`}
+            title={next.title}
+            eyebrow={t('next.eyebrow')}
+          />
+        )}
       </div>
 
       <ContactBand />

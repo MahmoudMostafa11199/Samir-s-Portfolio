@@ -1,5 +1,6 @@
 export type MetricType = {
-  value: string;
+  value_en: string;
+  value_ar: string;
   label_en: string;
   label_ar: string;
 };
@@ -22,7 +23,7 @@ export type CaseStudyType = {
   testimonial_author_en: string | null;
   testimonial_author_ar: string | null;
 
-  image_main: string | null;
+  images: string[] | null;
 
   source_tool: string | null;
   headline_en: string | null;
@@ -55,7 +56,8 @@ export type CaseStudy = {
   role: string;
   summary: string;
   testimonialQuote: string;
-  imageMain: string;
+  testimonialAuthor: string;
+  images: string[];
   sourceTool: string;
   headline: string;
   period: string;

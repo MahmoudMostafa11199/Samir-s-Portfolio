@@ -90,7 +90,7 @@ html[lang='ar'] body {
 }
 
 .mono {
-  font-family: var(--font-plex-mono), monospace;
+  font-family: var(--font-plex-mono), var(--font-ibm-plex-arabic), monospace;
 }
 
 *:disabled {

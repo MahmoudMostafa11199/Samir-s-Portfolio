@@ -2,34 +2,35 @@ import { CaseStudy, CaseStudyType, MetricType } from '@/types/case-studies';
 import { Locale } from '@/types/types';
 import { cache } from 'react';
 import { supabase } from './supabase';
+import { createPicker, pickField } from '@/utils/helpers';
 
 //
 const normalizeCase = (row: CaseStudyType, locale: Locale): CaseStudy => {
-  const pick = (en: string | null, ar: string | null) =>
-    (locale === 'ar' ? ar?.trim() || en?.trim() : en?.trim()) ?? '';
+  const pick = createPicker(locale);
 
   const metrics: MetricType[] = Array.isArray(row.metrics) ? row.metrics : [];
 
   return {
     id: row.id,
     slug: row.slug,
-    title: pick(row.title_en, row.title_ar),
-    client: pick(row.client_en, row.client_ar),
-    industry: pick(row.industry_en, row.industry_ar),
-    role: pick(row.role_en, row.role_ar),
-    summary: pick(row.summary_en, row.summary_ar),
-    testimonialQuote: pick(row.testimonial_quote_en, row.testimonial_quote_ar),
-    imageMain: row.image_main ?? '',
+    title: pickField(row, 'title', locale),
+    client: pickField(row, 'client', locale),
+    industry: pickField(row, 'industry', locale),
+    role: pickField(row, 'role', locale),
+    summary: pickField(row, 'summary', locale),
+    testimonialQuote: pickField(row, 'testimonial_quote', locale),
+    testimonialAuthor: pickField(row, 'testimonial_author', locale),
+    images: row.images ?? [],
     sourceTool: row.source_tool ?? '',
-    headline: pick(row.headline_en, row.headline_ar),
-    period: pick(row.period_en, row.period_ar),
+    headline: pickField(row, 'headline', locale),
+    period: pickField(row, 'period', locale),
     attributionCheck: Boolean(row.attribution_check),
     metrics: metrics.map((m) => ({
-      value: m.value,
+      value: pick(m.value_en, m.value_ar),
       label: pick(m.label_en, m.label_ar),
     })),
-    context: pick(row.context_en, row.context_ar),
-    result: pick(row.result_en, row.result_ar),
+    context: pickField(row, 'context', locale),
+    result: pickField(row, 'result', locale),
   };
 };
 
@@ -48,5 +49,24 @@ export const getCaseStudies = cache(
     }
 
     return (data ?? []).map((row) => normalizeCase(row, locale));
+  },
+);
+
+//
+export const getCaseStudyBySlug = cache(
+  async (slug: string, locale: Locale): Promise<CaseStudy | null> => {
+    const { data, error } = await supabase
+      .from('case_studies')
+      .select('*')
+      .eq('slug', slug)
+      .eq('published', true)
+      .maybeSingle();
+
+    if (error) {
+      console.error(error);
+      return null;
+    }
+
+    return data ? normalizeCase(data, locale) : null;
   },
 );

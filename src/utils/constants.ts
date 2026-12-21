@@ -108,5 +108,9 @@ export const placeholderPosts = Array.from({ length: 6 }, (_, index) => ({
 }));
 
 //
+export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+//
 export const siteUrl =
   process.env.NEXT_PUBLIC_DOMAIN_URL ?? 'https://samir-elshahat.vercel.app';
+export const BUCKET = 'images';
