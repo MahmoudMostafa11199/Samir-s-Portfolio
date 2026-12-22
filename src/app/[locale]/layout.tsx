@@ -10,12 +10,12 @@ import {
 import { notFound } from 'next/navigation';
 import React from 'react';
 import '@/app/globals.css';
-import Navbar from '@/components/shared/Navbar';
+import Navbar from '@/components/layout/Navbar';
 import { ThemeProvider } from '@/hooks/ThemeProvider';
-import ScrollToTop from '@/components/shared/ScrollToTop';
-import Footer from '@/components/shared/Footer';
+import ScrollToTop from '@/components/ui/ScrollToTop';
+import Footer from '@/components/layout/Footer';
 import { siteUrl } from '@/utils/constants';
-import WhatsappButton from '@/components/shared/WhatsappButton';
+import WhatsappButton from '@/components/ui/WhatsappButton';
 
 // Font for arabic
 const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({

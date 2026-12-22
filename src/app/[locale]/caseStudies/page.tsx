@@ -1,5 +1,5 @@
 import CaseList from '@/components/case-studies/CaseList';
-import ContactBand from '@/components/shared/ContactBand';
+import ContactBand from '@/components/layout/ContactBand';
 import { getCaseStudies } from '@/libs/apiCaseStudies';
 import { Locale } from '@/types/types';
 import { buildMetadata } from '@/utils/seo';

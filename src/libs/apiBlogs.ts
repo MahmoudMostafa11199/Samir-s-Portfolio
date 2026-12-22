@@ -1,17 +1,21 @@
-import { BlogPost, BlogPostType } from '@/types/blog-post';
+import { BlogPost, BlogPostType, CategoryType } from '@/types/blog-post';
 import { Locale } from '@/types/types';
-import { createPicker } from '@/utils/helpers';
+import { createPicker, getReadTime, pickField } from '@/utils/helpers';
 import { cache } from 'react';
 import { supabase } from './supabase';
+import { PAGE_SIZE } from '@/utils/constants';
 
 //
 export const mapToBlogPost = (row: BlogPostType, locale: Locale): BlogPost => {
   const pick = createPicker(locale);
 
+  const content = pickField(row, 'content', locale);
+
   const category = row.category?.id
     ? {
         id: row.category.id,
         name: pick(row.category.name_en, row.category.name_ar) || null,
+        slug: row.category.slug,
       }
     : null;
 
@@ -19,29 +23,88 @@ export const mapToBlogPost = (row: BlogPostType, locale: Locale): BlogPost => {
     id: row.id,
     slug: row.slug,
     category,
-    title: pick(row.title_en, row.title_ar),
-    excerpt: pick(row.excerpt_en, row.excerpt_ar),
-    content: pick(row.content_en, row.content_ar),
+    title: pickField(row, 'title', locale),
+    excerpt: pickField(row, 'excerpt', locale),
+    content,
     cover: row.cover_url ?? '',
     published_at: row.published_at,
+    readTime: getReadTime(content),
   };
 };
 
 //
-export const getPosts = cache(async (locale: Locale): Promise<BlogPost[]> => {
-  const { data, error } = await supabase
-    .from('articles')
-    .select('*, category:categories(id, name_en, name_ar)')
-    .eq('is_published', true)
-    .order('published_at', { ascending: true });
+export const getCategories = cache(async (locale: Locale) => {
+  const { data, error } = await supabase.from('categories').select('*');
 
   if (error) {
     console.error(error);
     return [];
   }
 
-  return (data ?? []).map((post) => mapToBlogPost(post, locale));
+  const mapTocategory = (row: CategoryType) => ({
+    id: row.id,
+    name: pickField(row, 'name', locale) || null,
+    slug: row.slug,
+  });
+
+  return (data ?? []).map(mapTocategory);
 });
+
+//
+export const getPosts = cache(
+  async (
+    page: number,
+    locale: Locale,
+  ): Promise<{ count: number | null; posts: BlogPost[] }> => {
+    const from = (page - 1) * PAGE_SIZE;
+
+    const { data, count, error } = await supabase
+      .from('articles')
+      .select('*, category:categories(*)', { count: 'exact' })
+      .eq('is_published', true)
+      .order('published_at', { ascending: true })
+      .range(from, from + PAGE_SIZE - 1);
+
+    if (error) {
+      console.error(error);
+      return { count, posts: [] };
+    }
+
+    return {
+      count,
+      posts: (data ?? []).map((post) => mapToBlogPost(post, locale)),
+    };
+  },
+);
+
+//
+export const getPostsByCategoryId = cache(
+  async (
+    id: string,
+    page: number,
+    locale: Locale,
+  ): Promise<{ count: number | null; posts: BlogPost[] }> => {
+    const from = (page - 1) * PAGE_SIZE;
+
+    const { data, count, error } = await supabase
+      .from('articles')
+      .select('*, category:categories(*)', { count: 'exact' })
+      .eq('category_id', id)
+      .eq('is_published', true)
+      .order('published_at', { ascending: true })
+      .range(from, from + PAGE_SIZE - 1);
+
+    if (error) {
+      console.error(error);
+      return { count, posts: [] };
+    }
+
+    return {
+      count,
+      posts: (data ?? []).map((post) => mapToBlogPost(post, locale)),
+    };
+  },
+);
 
 //
 export const getPost = cache(

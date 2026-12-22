@@ -38,7 +38,7 @@ export default async function BlogHeader({ post }: Props) {
           {format.dateTime(new Date(post.date), { dateStyle: 'long' })}
         </time>
         <span aria-hidden="true">·</span>
-        <span>{t('minRead', { minutes: post.minutes })}</span>
+        <span>{t('readTime', { minutes: post.minutes })}</span>
       </p>
     </section>
   );

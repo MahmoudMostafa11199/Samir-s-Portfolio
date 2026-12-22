@@ -1,5 +1,5 @@
 import BlogHeader from '@/components/blog/BlogHeader';
-import ContactBand from '@/components/shared/ContactBand';
+import ContactBand from '@/components/layout/ContactBand';
 import NextLink from '@/components/ui/NextLink';
 import Placeholder from '@/components/ui/Placeholder';
 import { routing } from '@/i18n/routing';

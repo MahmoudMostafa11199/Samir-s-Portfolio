@@ -2,10 +2,12 @@ export type CategoryType = {
   id: string;
   name_en: string | null;
   name_ar: string | null;
+  slug: string;
 };
 export type Category = {
   id: string;
   name: string | null;
+  slug: string;
 };
 
 export type BlogPostType = {
@@ -32,5 +34,6 @@ export type BlogPost = {
   excerpt: string;
   content: string;
   cover: string;
+  readTime: number;
   published_at: string;
 };

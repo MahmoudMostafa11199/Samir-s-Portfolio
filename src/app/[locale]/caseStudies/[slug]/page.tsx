@@ -2,7 +2,7 @@ import CaseHeader from '@/components/case-studies/CaseHeader';
 import CaseMeta from '@/components/case-studies/CaseMeta';
 import CaseStory from '@/components/case-studies/CaseStory';
 import MetricsBand from '@/components/case-studies/MetricsBand';
-import ContactBand from '@/components/shared/ContactBand';
+import ContactBand from '@/components/layout/ContactBand';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
 import NextLink from '@/components/ui/NextLink';
 import QuoteCard from '@/components/ui/QuoteCard';
@@ -73,7 +73,10 @@ export default async function Page({ params }: Props) {
       <CaseStory
         blocks={[
           { eyebrow: t('story.situation'), body: item.context },
-          { eyebrow: t('story.done'), body: item.summary || t('story.pending') },
+          {
+            eyebrow: t('story.done'),
+            body: item.summary || t('story.pending'),
+          },
           { eyebrow: t('story.result'), body: item.result },
         ]}
       />

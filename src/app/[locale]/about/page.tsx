@@ -2,7 +2,7 @@ import EducationSection from '@/components/about/EducationSection';
 import ExperienceSection from '@/components/about/ExperienceSection';
 import IntroSection from '@/components/about/IntroSection';
 import SkillSection from '@/components/about/SkillSection';
-import ContactBand from '@/components/shared/ContactBand';
+import ContactBand from '@/components/layout/ContactBand';
 import { buildMetadata } from '@/utils/seo';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';

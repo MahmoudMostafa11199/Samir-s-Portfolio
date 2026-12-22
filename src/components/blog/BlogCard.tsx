@@ -1,17 +1,11 @@
 import { Link } from '@/i18n/navigation';
+import { BlogPost } from '@/types/blog-post';
 import { ArrowRightIcon } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
+import Image from 'next/image';
+import ArticlePlaceholder from './ArticlePlaceholder';
 
-type BlogCardProps = {
-  post: {
-    slug: string;
-    category: string;
-    title: string;
-    excerpt: string;
-    date: string;
-    minutes: number;
-  };
-};
+type BlogCardProps = { post: BlogPost };
 
 export default function BlogCard({ post }: BlogCardProps) {
   const t = useTranslations('Blog');
@@ -19,23 +13,37 @@ export default function BlogCard({ post }: BlogCardProps) {
 
   return (
     <article className="group relative overflow-hidden rounded-xl border border-line bg-card transition-colors duration-200 hover:border-accent">
-      <div className="mono flex h-45 items-center justify-center border-b border-line bg-placeholder text-[13px] text-muted">
-        {t('cover')}
+      <div className="mono relative flex h-45 items-center justify-center border-b border-line bg-placeholder text-[13px] text-muted">
+        {post.cover ? (
+          <Image
+            src={post.cover}
+            alt={post.title}
+            fill
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="object-cover"
+          />
+        ) : (
+          <ArticlePlaceholder className="h-full w-full" />
+        )}
+
+        {/* {t('cover')} */}
       </div>
 
       <div className="p-5.5">
         <p className="mb-1.5 text-xs tracking-widest text-muted uppercase rtl:tracking-normal">
-          {post.category}
+          {post.category?.name}
         </p>
         <h3 className="mb-2 text-xl leading-7 font-semibold">{post.title}</h3>
         <p className="text-sm leading-5.5 text-muted">{post.excerpt}</p>
 
         <p className="mt-5 mb-4.5 flex items-center gap-2 text-[13px] text-muted">
-          <time dateTime={post.date}>
-            {format.dateTime(new Date(post.date), { dateStyle: 'medium' })}
+          <time dateTime={post.published_at}>
+            {format.dateTime(new Date(post.published_at), {
+              dateStyle: 'medium',
+            })}
           </time>
           <span aria-hidden="true">·</span>
-          <span>{t('minRead', { minutes: post.minutes })}</span>
+          <span>{t('readTime', { minutes: post.readTime })}</span>
         </p>
 
         <Link

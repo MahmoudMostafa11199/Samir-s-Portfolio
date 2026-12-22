@@ -2,18 +2,21 @@
 
 import { Link, usePathname } from '@/i18n/navigation';
 import { PAGE_LINKS } from '@/utils/constants';
-import LanguageSwitcher from './LanguageSwitcher';
+import LanguageSwitcher from '../ui/LanguageSwitcher';
 import Logo from '../ui/Logo';
 import ThemeButton from '../ui/ThemeButton';
 import { cn } from '@/libs/utils';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { MenuIcon, XIcon } from 'lucide-react';
 import { Button } from '../ui/Button';
 
-const links = PAGE_LINKS.filter((pg) => pg.key !== 'contact');
-
 export default function Navbar() {
+  const locale = useLocale();
+  const links = PAGE_LINKS.filter(
+    (pg) => pg.key !== 'contact' && (pg.key !== 'blog' || locale === 'ar'),
+  );
+
   const t = useTranslations('Nav');
   const pathname = usePathname();
   const [open, setOpen] = useState(false);

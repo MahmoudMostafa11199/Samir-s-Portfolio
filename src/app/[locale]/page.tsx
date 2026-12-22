@@ -9,7 +9,7 @@ import Stats from '@/components/home/StatsSection';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import ToolsSection from '@/components/home/ToolsSection';
 import JsonLd from '@/components/seo/JsonLd';
-import ContactBand from '@/components/shared/ContactBand';
+import ContactBand from '@/components/layout/ContactBand';
 import { getSiteSettings } from '@/libs/apiSetting';
 import { Locale } from '@/types/types';
 import { buildPersonSchema } from '@/utils/schema';

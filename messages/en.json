@@ -549,11 +549,22 @@
     "intro": "[Short intro]",
     "cover": "[Cover image]",
     "readArticle": "Read article",
-    "minRead": "{minutes} min read",
+    "readTime": "{minutes} min read",
     "back": "All articles",
     "nextEyebrow": "Next article",
     "sectionHeading": "[Section heading]",
-    "paragraph": "[Article paragraph]"
+    "paragraph": "[Article paragraph]",
+    "all": "all",
+    "empty": {
+      "title": "No articles in this category",
+      "body": "Nothing has been published here yet.",
+      "back": "See all articles"
+    },
+    "emptyAll": {
+      "title": "No articles yet",
+      "body": "Nothing has been published so far. Check back soon.",
+      "back": "Browse case studies"
+    }
   },
 
   "ContactPage": {
@@ -597,6 +608,7 @@
     "aboutDescription": "Meet Samir Mustafa, an SEO specialist with 6+ years of experience working with e-commerce, services and SaaS companies, locally and internationally.",
     "contactDescription": "Get in touch with Samir Mustafa to grow your search visibility.",
     "caseStudiesDescription": "SEO case studies with measurable results in organic traffic, rankings and conversions.",
+    "categoryDescription": "Articles on {name} by Samir Mustafa, an SEO specialist working on organic growth for Arabic and international sites.",
     "blogDescription": "Articles on technical SEO, content strategy and link building."
   },
 

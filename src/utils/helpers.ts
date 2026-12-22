@@ -77,3 +77,9 @@ export function getImageUrl(path?: string | null, fallback?: string | null) {
   const clean = path.startsWith('/') ? path : `/${path}`;
   return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}${clean}`;
 }
+
+//
+export function getReadTime(content: string | null | undefined) {
+  const words = content?.trim().split(/\s+/).filter(Boolean).length ?? 0;
+  return Math.max(1, Math.ceil(words / 200));
+}

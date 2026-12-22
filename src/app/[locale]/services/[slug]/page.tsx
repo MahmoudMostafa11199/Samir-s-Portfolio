@@ -1,4 +1,4 @@
-import ContactBand from '@/components/shared/ContactBand';
+import ContactBand from '@/components/layout/ContactBand';
 import { Button } from '@/components/ui/Button';
 import Faq from '@/components/ui/Faq';
 import { SectionHeading } from '@/components/ui/SectionHeading';
