@@ -37,7 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cases = await getCaseStudies(locale);
   const item = cases.find((c) => c.slug === slug);
 
-  return item ? { title: item.title, description: item.summary } : {};
+  return item
+    ? { title: item.title, description: item.context || item.summary }
+    : {};
 }
 
 export default async function Page({ params }: Props) {
@@ -71,7 +73,7 @@ export default async function Page({ params }: Props) {
       <CaseStory
         blocks={[
           { eyebrow: t('story.situation'), body: item.context },
-          { eyebrow: t('story.done'), body: item.role || t('story.pending') },
+          { eyebrow: t('story.done'), body: item.summary || t('story.pending') },
           { eyebrow: t('story.result'), body: item.result },
         ]}
       />

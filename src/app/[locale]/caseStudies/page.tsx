@@ -9,7 +9,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 //
 export const revalidate = 43200;
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ page?: string }>;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -25,12 +28,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function CaseStudies({ params }: Props) {
+export default async function CaseStudies({ params, searchParams }: Props) {
+  const { page } = await searchParams;
   const { locale } = await params;
   setRequestLocale(locale);
 
   const t = await getTranslations('CaseStudiesPage');
   const caseStudies = await getCaseStudies(locale as Locale);
+
+  const currentPage = Number(page) || 1;
 
   return (
     <>
@@ -49,7 +55,7 @@ export default async function CaseStudies({ params }: Props) {
         </div>
       </section>
 
-      <CaseList cases={caseStudies} />
+      <CaseList cases={caseStudies} page={currentPage} />
 
       <ContactBand />
     </>

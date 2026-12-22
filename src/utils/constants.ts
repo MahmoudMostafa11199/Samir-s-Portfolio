@@ -1,3 +1,5 @@
+export const PAGE_SIZE = 9;
+
 export const PAGE_LINKS: { key: string; href: string }[] = [
   { key: 'home', href: '/' },
   { key: 'services', href: '/#services' },

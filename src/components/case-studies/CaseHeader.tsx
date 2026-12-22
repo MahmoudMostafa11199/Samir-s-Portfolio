@@ -23,7 +23,7 @@ export default async function CaseHeader({ item }: Props) {
       <h1 className="text-xl mb-5 leading-11.25 font-semibold tracking-[-1.5px] md:text-5xl md:leading-13.5 rtl:tracking-normal">
         {item.title}
       </h1>
-      <p className="text-base md:text-lg text-muted">{item.summary}</p>
+      {/* <p className="text-base md:text-lg text-muted">{item.summary}</p> */}
     </section>
   );
 }
