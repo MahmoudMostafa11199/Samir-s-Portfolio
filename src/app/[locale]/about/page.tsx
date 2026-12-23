@@ -3,6 +3,10 @@ import ExperienceSection from '@/components/about/ExperienceSection';
 import IntroSection from '@/components/about/IntroSection';
 import SkillSection from '@/components/about/SkillSection';
 import ContactBand from '@/components/layout/ContactBand';
+import JsonLd from '@/components/seo/JsonLd';
+import { getSiteSettings } from '@/libs/apiSetting';
+import { Locale } from '@/types/types';
+import { buildProfileSchema } from '@/utils/schema';
 import { buildMetadata } from '@/utils/seo';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -30,10 +34,14 @@ export default async function About({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const data = await getSiteSettings(locale as Locale);
+
   return (
     <>
+      <JsonLd data={buildProfileSchema(locale as Locale, data)} />
+
       {/* Intro */}
-      <IntroSection />
+      <IntroSection data={data} />
 
       {/* Experience */}
       <ExperienceSection />

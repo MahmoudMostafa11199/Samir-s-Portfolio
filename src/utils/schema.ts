@@ -1,31 +1,22 @@
 import { Setting } from '@/types/setting';
 import { SITE_URL } from './constants';
+import { Locale } from '@/types/types';
 
 //
-export function buildPersonSchema(
-  locale: 'en' | 'ar',
-  settings: Setting | null,
-) {
+export function buildPersonSchema(locale: Locale, settings: Setting | null) {
   const ar = locale === 'ar';
 
   return {
     '@context': 'https://schema.org',
-
     '@type': 'Person',
-
     name: settings?.name || (ar ? 'سمير مصطفى' : 'Samir Mustafa'),
-
     jobTitle: settings?.headline || (ar ? 'أخصائي SEO' : 'SEO Specialist'),
-
     url: `${SITE_URL}/${locale}`,
-
     image: settings?.photoUrl || `${SITE_URL}/images/samir.webp`,
-
     worksFor: {
       '@type': 'Organization',
       name: 'Vitrin Clinic',
     },
-
     sameAs: [
       settings?.linkedin || 'https://www.linkedin.com/in/samirmustafa10',
       settings?.other || 'https://www.instagram.com/samirmustafa59',
@@ -34,8 +25,22 @@ export function buildPersonSchema(
 }
 
 //
+export function buildProfileSchema(locale: Locale, settings: Setting | null) {
+  const { '@context': context, ...person } = buildPersonSchema(
+    locale,
+    settings,
+  );
+
+  return {
+    '@context': context,
+    '@type': 'ProfilePage',
+    mainEntity: { ...person, url: `${SITE_URL}/${locale}/about` },
+  };
+}
+
+//
 export function buildArticleSchema(
-  locale: 'en' | 'ar',
+  locale: Locale,
   post: {
     slug: string;
     title: string;
@@ -64,7 +69,7 @@ export function buildArticleSchema(
 
 //
 export function buildCaseStudySchema(
-  locale: 'en' | 'ar',
+  locale: Locale,
   item: { slug: string; title: string; summary?: string; context?: string },
   image?: string,
 ) {

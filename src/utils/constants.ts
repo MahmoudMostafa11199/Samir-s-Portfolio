@@ -18,7 +18,7 @@ export const contactLinks = {
   other: 'https://www.instagram.com/samirmustafa59',
 } as const;
 
-export const sectors = ['services', 'ecommerce', 'saas'];
+export const sectors = ['ecommerce','services',  'saas'];
 
 export const placeholderCases = Array.from({ length: 6 }, (_, index) => ({
   slug: `case-${index + 1}`,

@@ -1,21 +1,19 @@
-import { getSiteSettings } from '@/libs/apiSetting';
-import { Locale } from '@/types/types';
+import { Setting } from '@/types/setting';
 import { sectors } from '@/utils/constants';
+import { getImageUrl } from '@/utils/helpers';
 import { ArrowRightIcon } from 'lucide-react';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
-import { getImageUrl } from '@/utils/helpers';
 
-export default async function IntroSection() {
+type Props = { data: Setting | null };
+
+export default async function IntroSection({ data }: Props) {
   const t = await getTranslations('AboutPage');
   const tSectors = await getTranslations('Sectors');
-  const locale = (await getLocale()) as Locale;
 
-  const data = await getSiteSettings(locale);
-
-  const photo = data?.photoUrl || '/images/samir.webp';
+  const photo = data?.photoUrl;
 
   const paragraph = data?.aboutLong.length
     ? data.aboutLong
