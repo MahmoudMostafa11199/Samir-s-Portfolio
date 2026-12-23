@@ -143,6 +143,7 @@ export default async function Page({ params }: Props) {
               role: '',
               company: '',
             }}
+            single={true}
           />
         )}
 

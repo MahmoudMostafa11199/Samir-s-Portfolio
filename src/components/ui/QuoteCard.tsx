@@ -1,12 +1,20 @@
+import { cn } from '@/libs/utils';
 import { TestimonialsType } from '@/types/testimonials';
 
-type Props = { item: TestimonialsType };
+type Props = { item: TestimonialsType; single?: boolean };
 
-export default function QuoteCard({ item }: Props) {
+export default function QuoteCard({ item, single = false }: Props) {
   const subtitle = [item.role, item.company].filter(Boolean).join(' · ');
 
+  const border = single ? 'border-s-4 border-accent' : 'border border-line';
+
   return (
-    <article className="mx-auto w-full max-w-180 rounded-xl border border-line bg-card p-7.5 transition-colors duration-200 hover:border-accent">
+    <article
+      className={cn(
+        'mx-auto w-full max-w-180 rounded-xl bg-card p-7.5 transition-colors duration-200 hover:border-accent',
+        border,
+      )}
+    >
       <span
         aria-hidden="true"
         className="mono text-[42px] leading-none text-accent"
