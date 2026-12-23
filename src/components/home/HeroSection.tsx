@@ -2,7 +2,7 @@ import { ArrowRightIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { Button } from '../ui/Button';
-import { Setting } from '@/types/setting';
+import { Setting, Stat } from '@/types/setting';
 import { getImageUrl } from '@/utils/helpers';
 
 type Props = {
@@ -11,6 +11,11 @@ type Props = {
 
 export default async function HeroSection({ data }: Props) {
   const t = await getTranslations('Hero');
+  const tStats = await getTranslations('Stats');
+
+  const stats = data?.stats.length
+    ? data.stats
+    : (tStats.raw('items') as Stat[]);
 
   const photo = data?.photoUrl ?? '/images/samir.webp';
 
@@ -27,7 +32,7 @@ export default async function HeroSection({ data }: Props) {
             ))}
           </p>
 
-          <h1 className="mt-2 mb-3 text-[44px] leading-50px font-semibold tracking-[-2.5px] md:text-[60px] md:leading-16.5 rtl:tracking-normal">
+          <h1 className="mt-2 mb-3 text-[44px] leading-12.5 font-semibold tracking-[-2.5px] md:text-[60px] md:leading-16.5 rtl:tracking-normal">
             {data?.name ?? t('name')}
           </h1>
           <p className="mb-5 text-lg leading-7 text-accent md:text-xl">
@@ -71,18 +76,18 @@ export default async function HeroSection({ data }: Props) {
           </div>
           <div className="absolute inset-e-0 top-1 z-20 flex max-w-38.75 flex-col rounded-[10px] border border-line bg-card px-4 py-3 md:-inset-e-2">
             <strong className="mono text-xl sm:text-2xl leading-tight font-medium text-accent">
-              {data?.stats.at(1)?.value}
+              {stats.at(1)?.value}
             </strong>
             <span className="mt-1 text-[11px] sm:text-xs leading-4 text-muted">
-              {data?.stats.at(1)?.label}
+              {stats.at(1)?.label}
             </span>
           </div>
           <div className="absolute inset-s-0 bottom-1 z-20 flex max-w-38.75 flex-col rounded-[10px] border border-line bg-card px-4 py-3 md:-inset-s-1">
             <strong className="mono text-xl sm:text-2xl leading-tight font-medium text-accent">
-              {data?.stats.at(0)?.value}
+              {stats.at(0)?.value}
             </strong>
             <span className="mt-1 text-[11px] sm:text-xs leading-4 text-muted">
-              {data?.stats.at(0)?.label}
+              {stats.at(0)?.label}
             </span>
           </div>
         </div>

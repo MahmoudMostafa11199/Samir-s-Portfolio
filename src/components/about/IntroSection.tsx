@@ -15,7 +15,7 @@ export default async function IntroSection() {
 
   const data = await getSiteSettings(locale);
 
-  const photo = data?.photoUrl ?? '/images/samir.png';
+  const photo = data?.photoUrl || '/images/samir.webp';
 
   const paragraph = data?.aboutLong.length
     ? data.aboutLong

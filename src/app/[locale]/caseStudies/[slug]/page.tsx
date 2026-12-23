@@ -26,7 +26,7 @@ type Props = { params: Promise<{ locale: Locale; slug: string }> };
 export async function generateStaticParams() {
   const params = await Promise.all(
     routing.locales.map(async (locale) => {
-      const items = await getCaseStudies(locale);
+      const { data: items } = await getCaseStudies(locale);
 
       return items.map(({ slug }) => ({ locale, slug }));
     }),
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const t = await getTranslations({ locale, namespace: 'Meta' });
 
-  const cases = await getCaseStudies(locale);
+  const { data: cases } = await getCaseStudies(locale);
   const item = cases.find((c) => c.slug === slug);
   if (!item) return {};
 
@@ -57,7 +57,7 @@ export default async function Page({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const cases = await getCaseStudies(locale);
+  const { data: cases } = await getCaseStudies(locale);
 
   const index = cases.findIndex((c) => c.slug === slug);
   if (index === -1) notFound();

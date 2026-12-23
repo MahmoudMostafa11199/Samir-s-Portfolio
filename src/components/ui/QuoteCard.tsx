@@ -1,7 +1,7 @@
 import { cn } from '@/libs/utils';
-import { TestimonialsType } from '@/types/testimonials';
+import { Testimonials } from '@/types/testimonials';
 
-type Props = { item: TestimonialsType; single?: boolean };
+type Props = { item: Testimonials; single?: boolean };
 
 export default function QuoteCard({ item, single = false }: Props) {
   const subtitle = [item.role, item.company].filter(Boolean).join(' · ');

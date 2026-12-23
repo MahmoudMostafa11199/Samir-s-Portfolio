@@ -10,6 +10,8 @@ export default async function ToolsSection() {
 
   const tools = await getTools(locale);
 
+  if (!tools.length) return null;
+
   return (
     <section className="container pt-18 pb-8 md:pt-24">
       <SectionHeading eyebrow={t('toolsEyebrow')} title={t('toolsTitle')} />

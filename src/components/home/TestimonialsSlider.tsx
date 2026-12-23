@@ -4,12 +4,12 @@ import { useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { useLocale } from 'next-intl';
 import QuoteCard from '../ui/QuoteCard';
-import { TestimonialsType } from '@/types/testimonials';
+import { Testimonials } from '@/types/testimonials';
 
 export default function TestimonialsSlider({
   items,
 }: {
-  items: TestimonialsType[];
+  items: Testimonials[];
 }) {
   const locale = useLocale();
   const [selected, setSelected] = useState(0);

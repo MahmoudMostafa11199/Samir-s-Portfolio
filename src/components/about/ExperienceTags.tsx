@@ -20,7 +20,7 @@ export default function ExperienceTags({ tags }: { tags: string[] }) {
 
   return (
     <Modal>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 mt-3">
         {visible.map((t) => (
           <Chip key={t}>{t}</Chip>
         ))}

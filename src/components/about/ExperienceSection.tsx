@@ -11,6 +11,8 @@ export default async function ExperienceSection() {
 
   const experiences = await getExperiences(locale);
 
+  if (!experiences.length) return null;
+
   return (
     <section className="bg-band py-18 md:py-24">
       <div className="container">
@@ -41,11 +43,13 @@ export default async function ExperienceSection() {
                   </div>
                 </div>
 
-                <ul className="my-5.5 list-disc ps-5 text-sm text-muted">
-                  {achievment.map((ach) => (
-                    <li key={ach}>{ach}</li>
-                  ))}
-                </ul>
+                {achievment.length > 0 && (
+                  <ul className="my-4 list-disc ps-5 text-sm text-muted">
+                    {achievment.map((ach, i) => (
+                      <li key={`${ach} - ${i}`}>{ach}</li>
+                    ))}
+                  </ul>
+                )}
 
                 <ExperienceTags tags={tag} />
               </article>
@@ -61,19 +65,21 @@ export default async function ExperienceSection() {
           <h3 className="mt-8 mb-4 text-xl font-semibold">
             {t('moreExperience')}
           </h3>
-          {experiences.slice(4).map(({ company, role, period, location }) => (
-            <div
-              key={company}
-              className="grid grid-cols-1 gap-1 border-b border-divider py-4.5 text-[13px] text-muted md:grid-cols-[1.2fr_1fr_1.2fr_.7fr] md:gap-5 md:py-3.5"
-            >
-              <strong className="text-ink">{company}</strong>
-              <span>{role}</span>
-              <time dir="ltr" className="mono text-start">
-                {period}
-              </time>
-              <span>{location}</span>
-            </div>
-          ))}
+          {experiences
+            .slice(4)
+            .map(({ id, company, role, period, location }) => (
+              <div
+                key={id}
+                className="grid grid-cols-1 gap-1 border-b border-divider py-4.5 text-[13px] text-muted md:grid-cols-[1.2fr_1fr_1.2fr_.7fr] md:gap-5 md:py-3.5"
+              >
+                <strong className="text-ink">{company}</strong>
+                <span>{role}</span>
+                <time dir="ltr" className="mono text-start">
+                  {period}
+                </time>
+                <span>{location}</span>
+              </div>
+            ))}
         </div>
       </div>
     </section>

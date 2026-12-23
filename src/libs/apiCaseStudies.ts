@@ -36,19 +36,24 @@ const normalizeCase = (row: CaseStudyType, locale: Locale): CaseStudy => {
 
 //
 export const getCaseStudies = cache(
-  async (locale: Locale): Promise<CaseStudy[]> => {
-    const { data, error } = await supabase
+  async (
+    locale: Locale,
+  ): Promise<{ data: CaseStudy[]; count: number | null }> => {
+    const { data, count, error } = await supabase
       .from('case_studies')
-      .select('*')
+      .select('*', { count: 'exact' })
       .eq('published', true)
       .order('sort_order', { ascending: true });
 
     if (error) {
       console.error(error);
-      return [];
+      return { data: [], count };
     }
 
-    return (data ?? []).map((row) => normalizeCase(row, locale));
+    return {
+      data: (data ?? []).map((row) => normalizeCase(row, locale)),
+      count,
+    };
   },
 );
 

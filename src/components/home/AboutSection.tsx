@@ -28,7 +28,7 @@ export default async function AboutSection({ data }: Props) {
 
       <div>
         <p className="text-[17px] leading-7 text-muted">
-          {data?.aboutShort ?? t('body')}
+          {data?.aboutShort || t('body')}
         </p>
 
         <div className="my-6.5 flex flex-wrap gap-2.5">

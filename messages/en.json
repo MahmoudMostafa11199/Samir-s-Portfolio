@@ -442,7 +442,12 @@
     "projects": "{count} projects",
     "evidence": "Search Console and GA4 evidence",
     "listEyebrow": "Selected work",
-    "listTitle": "The figures, with their source"
+    "listTitle": "The figures, with their source",
+    "empty": {
+      "title": "No case studies yet",
+      "body": "Nothing has been published so far. Check back soon.",
+      "back": "Get in touch"
+    }
   },
 
   "CaseDetail": {

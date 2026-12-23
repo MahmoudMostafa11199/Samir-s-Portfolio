@@ -1,6 +1,18 @@
+import { Locale } from '@/types/types';
 import { supabase } from './supabase';
+import { TestimonialsType } from '@/types/testimonials';
 
-export const getTestimonials = async () => {
+const mapToTestimonial = (row: TestimonialsType, locale: Locale) => {
+  return {
+    id: row.id as string,
+    quote: row[`quote_${locale}`],
+    author: row[`author_${locale}`],
+    role: row[`role_${locale}`],
+    company: row[`company_${locale}`],
+  };
+};
+
+export const getTestimonials = async (locale: Locale) => {
   const { data, error } = await supabase
     .from('testimonials')
     .select('*')
@@ -9,7 +21,8 @@ export const getTestimonials = async () => {
 
   if (error) {
     console.error(error);
+    return [];
   }
 
-  return data ?? [];
+  return (data ?? []).map((t) => mapToTestimonial(t, locale));
 };

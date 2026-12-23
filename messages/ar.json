@@ -441,7 +441,12 @@
     "projects": "{count} مشروعًا",
     "evidence": "بيانات من Search Console وGA4",
     "listEyebrow": "مختارات من العمل",
-    "listTitle": "الأرقام مع مصدرها"
+    "listTitle": "الأرقام مع مصدرها",
+    "empty": {
+      "title": "لا توجد دراسات حالة بعد",
+      "body": "لم تُنشر أي دراسة حالة حتى الآن. تابعنا قريبًا.",
+      "back": "تواصل معي"
+    }
   },
 
   "CaseDetail": {

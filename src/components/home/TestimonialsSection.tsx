@@ -2,19 +2,13 @@ import { getTestimonials } from '@/libs/apiTestimonials';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { SectionHeading } from '../ui/SectionHeading';
 import TestimonialsSlider from './TestimonialsSlider';
+import { Locale } from '@/types/types';
 
 export default async function TestimonialsSection() {
   const t = await getTranslations('HomeSections');
-  const locale = await getLocale();
-  const data = await getTestimonials();
+  const locale = (await getLocale()) as Locale;
 
-  const items = data.map((row) => ({
-    id: row.id as string,
-    quote: row[`quote_${locale}`],
-    author: row[`author_${locale}`],
-    role: row[`role_${locale}`],
-    company: row[`company_${locale}`],
-  }));
+  const items = await getTestimonials(locale);
 
   if (items.length === 0) return null;
 

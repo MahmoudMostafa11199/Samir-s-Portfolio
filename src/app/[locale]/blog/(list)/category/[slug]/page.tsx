@@ -1,6 +1,6 @@
 import BlogList from '@/components/blog/BlogList';
+import EmptyState from '@/components/ui/EmptyState';
 import Pagination from '@/components/ui/Pagination';
-import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { getCategories, getPostsByCategoryId } from '@/libs/apiBlogs';
 import { Locale } from '@/types/types';
@@ -66,10 +66,9 @@ export default async function CategoryPage({ params, searchParams }: Props) {
 
   if (!count)
     return (
-      <div className="container pb-16 text-center">
-        <p className="text-lg font-semibold">{t('empty.title')}</p>
-        <p className="mt-2 text-sm text-muted">{t('empty.body')}</p>
-      </div>
+      <section className="container py-10">
+        <EmptyState title={t('empty.title')} body={t('empty.body')} />
+      </section>
     );
 
   const totalPages = Math.ceil(count / PAGE_SIZE);

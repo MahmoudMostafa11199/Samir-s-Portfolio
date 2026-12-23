@@ -1,16 +1,18 @@
+import { getCaseStudies } from '@/libs/apiCaseStudies';
+import { Locale } from '@/types/types';
 import { ArrowRightIcon } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import CaseCard from '../case-studies/CaseCard';
 import { Button } from '../ui/Button';
 import { SectionHeading } from '../ui/SectionHeading';
-import { Locale } from '@/types/types';
-import { getCaseStudies } from '@/libs/apiCaseStudies';
 
 export default async function CaseStudiesSection() {
   const t = await getTranslations('HomeSections');
   const locale = (await getLocale()) as Locale;
 
-  const cases = await getCaseStudies(locale);
+  const { data: cases, count } = await getCaseStudies(locale);
+
+  if (!count) return null;
 
   return (
     <section className="container py-18 md:py-24">

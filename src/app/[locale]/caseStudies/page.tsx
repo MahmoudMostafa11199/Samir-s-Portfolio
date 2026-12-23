@@ -1,5 +1,6 @@
 import CaseList from '@/components/case-studies/CaseList';
 import ContactBand from '@/components/layout/ContactBand';
+import EmptyState from '@/components/ui/EmptyState';
 import { getCaseStudies } from '@/libs/apiCaseStudies';
 import { Locale } from '@/types/types';
 import { buildMetadata } from '@/utils/seo';
@@ -34,9 +35,21 @@ export default async function CaseStudies({ params, searchParams }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations('CaseStudiesPage');
-  const caseStudies = await getCaseStudies(locale as Locale);
+  const { data: caseStudies, count } = await getCaseStudies(locale as Locale);
 
   const currentPage = Number(page) || 1;
+
+  if (!count) {
+    return (
+      <>
+        <section className="container py-16">
+          <EmptyState title={t('empty.title')} body={t('empty.body')} />
+        </section>
+
+        <ContactBand />
+      </>
+    );
+  }
 
   return (
     <>
@@ -49,7 +62,7 @@ export default async function CaseStudies({ params, searchParams }: Props) {
           <p className="mt-4.5 text-lg text-muted">{t('intro')}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
-            <span>{t('projects', { count: caseStudies.length })}</span>
+            <span>{t('projects', { count })}</span>
             <span>{t('evidence')}</span>
           </div>
         </div>

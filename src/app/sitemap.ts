@@ -22,7 +22,7 @@ function localized(path: string): MetadataRoute.Sitemap {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [cases, { posts }] = await Promise.all([
+  const [{ data: cases }, { posts }] = await Promise.all([
     getCaseStudies('ar'),
     getPosts('ar'),
   ]);

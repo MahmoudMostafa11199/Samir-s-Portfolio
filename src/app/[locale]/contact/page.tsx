@@ -66,14 +66,14 @@ export default async function Contact({ params }: Props) {
     {
       key: 'email',
       icon: MailIcon,
-      value: data?.email ?? 'samirelshahat80@gmail.com',
+      value: data?.email || 'samirelshahat80@gmail.com',
       href: hrefs.email,
       external: false,
     },
     {
       key: 'linkedin',
       icon: BriefcaseBusinessIcon,
-      value: data?.name_en ?? 'Samir Mustafa',
+      value: data?.name_en || 'Samir Mustafa',
       href: hrefs.linkedin,
       external: true,
     },
