@@ -14,8 +14,8 @@ export default async function NextLink({ title, href, eyebrow }: Props) {
       className="flex items-center justify-between rounded-xl border border-line bg-card p-7.5 transition-colors duration-200 hover:border-accent"
     >
       <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h3 className="text-2xl font-semibold">{title}</h3>
+        <p className="eyebrow text-xs! md:text-sm!">{eyebrow}</p>
+        <h3 className="md:text-2xl font-semibold">{title}</h3>
       </div>
       <ArrowRightIcon
         size={28}
