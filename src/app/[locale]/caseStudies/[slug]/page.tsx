@@ -10,6 +10,7 @@ import { routing } from '@/i18n/routing';
 import { getCaseStudies } from '@/libs/apiCaseStudies';
 import { Locale } from '@/types/types';
 import { getImageUrl } from '@/utils/helpers';
+import { buildMetadata } from '@/utils/seo';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
@@ -34,12 +35,19 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
+  const t = await getTranslations({ locale, namespace: 'Meta' });
+
   const cases = await getCaseStudies(locale);
   const item = cases.find((c) => c.slug === slug);
+  if (!item) return {};
 
-  return item
-    ? { title: item.title, description: item.context || item.summary }
-    : {};
+  return buildMetadata({
+    locale,
+    siteName: t('siteName'),
+    title: item.title,
+    description: item.context || item.summary,
+    path: `/caseStudies/${slug}`,
+  });
 }
 
 export default async function Page({ params }: Props) {
@@ -73,10 +81,7 @@ export default async function Page({ params }: Props) {
       <CaseStory
         blocks={[
           { eyebrow: t('story.situation'), body: item.context },
-          {
-            eyebrow: t('story.done'),
-            body: item.summary || t('story.pending'),
-          },
+          { eyebrow: t('story.done'), body: item.summary },
           { eyebrow: t('story.result'), body: item.result },
         ]}
       />

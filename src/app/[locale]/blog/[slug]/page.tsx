@@ -2,10 +2,14 @@ import BlogHeader from '@/components/blog/BlogHeader';
 import ParagraphSection from '@/components/blog/ParagraphSection';
 import ReadingProgress from '@/components/blog/ReadingProgress';
 import ContactBand from '@/components/layout/ContactBand';
+import JsonLd from '@/components/seo/JsonLd';
 import NextLink from '@/components/ui/NextLink';
-import { routing } from '@/i18n/routing';
 import { getPosts } from '@/libs/apiBlogs';
 import { Locale } from '@/types/types';
+import { BLOG_LOCALES } from '@/utils/constants';
+import { getImageUrl } from '@/utils/helpers';
+import { buildArticleSchema } from '@/utils/schema';
+import { buildMetadata } from '@/utils/seo';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
@@ -18,8 +22,8 @@ type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
 export async function generateStaticParams() {
   const params = await Promise.all(
-    routing.locales.map(async (locale) => {
-      const { posts } = await getPosts(locale);
+    BLOG_LOCALES.map(async (locale) => {
+      const { posts } = await getPosts(locale as Locale);
 
       return posts.map(({ slug }) => ({ locale, slug }));
     }),
@@ -30,10 +34,24 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
+  const t = await getTranslations({ locale, namespace: 'Meta' });
+
   const { posts } = await getPosts(locale);
   const post = posts.find((p) => p.slug === slug);
+  if (!post) return {};
 
-  return post ? { title: post.title, description: post.excerpt } : {};
+  return buildMetadata({
+    locale,
+    siteName: t('siteName'),
+    title: post.title,
+    description: post.excerpt,
+    path: `/blog/${slug}`,
+    locales: BLOG_LOCALES,
+    article: {
+      publishedTime: post.published_at,
+      image: post.cover ? getImageUrl(post.cover)! : undefined,
+    },
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -49,8 +67,16 @@ export default async function BlogPostPage({ params }: Props) {
   const post = posts[index];
   const next = posts[(index + 1) % posts.length];
 
+  const jsonLd = buildArticleSchema(
+    locale,
+    post,
+    post.cover ? getImageUrl(post.cover)! : undefined,
+  );
+
   return (
     <>
+      <JsonLd data={jsonLd} />
+
       {/* Header */}
       <ReadingProgress />
 
@@ -60,8 +86,8 @@ export default async function BlogPostPage({ params }: Props) {
       {post.cover && (
         <div className="container mb-8">
           <Image
-            src={post.cover}
-            alt={post.slug}
+            src={getImageUrl(post.cover)!}
+            alt={post.title}
             width={1920}
             height={900}
             quality={90}

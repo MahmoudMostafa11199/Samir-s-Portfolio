@@ -1,5 +1,6 @@
 export const PAGE_SIZE = 9;
 export const WORDS_PER_MINUTE = 150;
+export const BLOG_LOCALES: readonly string[] = ['ar'];
 
 export const PAGE_LINKS: { key: string; href: string }[] = [
   { key: 'home', href: '/' },
@@ -114,6 +115,7 @@ export const placeholderPosts = Array.from({ length: 6 }, (_, index) => ({
 export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 
 //
-export const siteUrl =
+export const SITE_URL =
   process.env.NEXT_PUBLIC_DOMAIN_URL ?? 'https://samir-elshahat.vercel.app';
+
 export const BUCKET = 'images';

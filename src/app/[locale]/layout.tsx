@@ -1,4 +1,11 @@
+import '@/app/globals.css';
+import Footer from '@/components/layout/Footer';
+import Navbar from '@/components/layout/Navbar';
+import ScrollToTop from '@/components/ui/ScrollToTop';
+import WhatsappButton from '@/components/ui/WhatsappButton';
+import { ThemeProvider } from '@/hooks/ThemeProvider';
 import { routing } from '@/i18n/routing';
+import { SITE_URL } from '@/utils/constants';
 import type { Metadata } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -9,13 +16,6 @@ import {
 } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import React from 'react';
-import '@/app/globals.css';
-import Navbar from '@/components/layout/Navbar';
-import { ThemeProvider } from '@/hooks/ThemeProvider';
-import ScrollToTop from '@/components/ui/ScrollToTop';
-import Footer from '@/components/layout/Footer';
-import { siteUrl } from '@/utils/constants';
-import WhatsappButton from '@/components/ui/WhatsappButton';
 
 // Font for arabic
 const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
@@ -61,7 +61,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'Meta' });
 
   return {
-    metadataBase: new URL(siteUrl),
+    metadataBase: new URL(SITE_URL),
     icons: { icon: '/icon' },
     title: {
       default: `${t('siteName')} | ${t('homeTitle')}`,

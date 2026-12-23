@@ -1,8 +1,7 @@
 import { Setting } from '@/types/setting';
+import { SITE_URL } from './constants';
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_DOMAIN_URL ?? 'https://samir-elshahat.vercel.app';
-
+//
 export function buildPersonSchema(
   locale: 'en' | 'ar',
   settings: Setting | null,
@@ -31,5 +30,34 @@ export function buildPersonSchema(
       settings?.linkedin || 'https://www.linkedin.com/in/samirmustafa10',
       settings?.other || 'https://www.instagram.com/samirmustafa59',
     ],
+  };
+}
+
+//
+export function buildArticleSchema(
+  locale: 'en' | 'ar',
+  post: {
+    slug: string;
+    title: string;
+    excerpt: string;
+    published_at: string;
+    cover?: string;
+  },
+  image?: string,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.published_at,
+    inLanguage: locale,
+    mainEntityOfPage: `${SITE_URL}/${locale}/blog/${post.slug}`,
+    ...(image && { image }),
+    author: {
+      '@type': 'Person',
+      name: locale === 'ar' ? 'سمير مصطفى' : 'Samir Mustafa',
+      url: `${SITE_URL}/${locale}/about`,
+    },
   };
 }

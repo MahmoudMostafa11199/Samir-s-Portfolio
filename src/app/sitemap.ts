@@ -1,31 +1,45 @@
 import { routing } from '@/i18n/routing';
-import { placeholderCases, placeholderPosts, siteUrl } from '@/utils/constants';
+import { getPosts } from '@/libs/apiBlogs';
+import { getCaseStudies } from '@/libs/apiCaseStudies';
+import { BLOG_LOCALES, SITE_URL } from '@/utils/constants';
 import { serviceSlugs } from '@/utils/services';
 import type { MetadataRoute } from 'next';
 
-const paths = [
-  '',
-  '/caseStudies',
-  '/blog',
-  '/about',
-  '/contact',
-  ...serviceSlugs.map(({ slug }) => `/services/${slug}`),
-  ...placeholderCases.map(({ slug }) => `/caseStudies/${slug}`),
-  ...placeholderPosts.map(({ slug }) => `/blog/${slug}`),
-];
+export const revalidate = 43200;
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.flatMap((path) =>
-    routing.locales.map((locale) => ({
-      url: `${siteUrl}/${locale}${path}`,
-      alternates: {
-        languages: {
-          ...Object.fromEntries(
-            routing.locales.map((l) => [l, `${siteUrl}/${l}${path}`]),
-          ),
-          'x-default': `${siteUrl}/${routing.defaultLocale}${path}`,
-        },
-      },
-    })),
+function localized(path: string): MetadataRoute.Sitemap {
+  const languages = {
+    ...Object.fromEntries(
+      routing.locales.map((l) => [l, `${SITE_URL}/${l}${path}`]),
+    ),
+    'x-default': `${SITE_URL}/${routing.defaultLocale}${path}`,
+  };
+
+  return routing.locales.map((locale) => ({
+    url: `${SITE_URL}/${locale}${path}`,
+    alternates: { languages },
+  }));
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [cases, { posts }] = await Promise.all([
+    getCaseStudies('ar'),
+    getPosts('ar'),
+  ]);
+
+  const paths = [
+    '',
+    '/about',
+    '/caseStudies',
+    '/contact',
+    ...serviceSlugs.map(({ slug }) => `/services/${slug}`),
+    ...cases.map(({ slug }) => `/caseStudies/${slug}`),
+  ];
+
+  const blog = ['/blog', ...posts.map(({ slug }) => `/blog/${slug}`)].flatMap(
+    (path) =>
+      BLOG_LOCALES.map((locale) => ({ url: `${SITE_URL}/${locale}${path}` })),
   );
+
+  return [...paths.flatMap(localized), ...blog];
 }

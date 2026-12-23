@@ -10,6 +10,8 @@ type Args = {
   description: string;
   path?: string; // e.g. '/about', empty for the home page
   isHome?: boolean;
+  locales?: readonly string[];
+  article?: { publishedTime: string; image?: string };
 };
 
 export function buildMetadata({
@@ -19,10 +21,15 @@ export function buildMetadata({
   description,
   path = '',
   isHome = false,
+  locales = routing.locales,
+  article,
 }: Args): Metadata {
   const fullTitle = isHome
     ? `${siteName} | ${title}`
     : `${title} | ${siteName}`;
+  const defaultLocale = locales.includes(routing.defaultLocale)
+    ? routing.defaultLocale
+    : locales[0];
 
   return {
     title: { absolute: fullTitle },
@@ -31,19 +38,25 @@ export function buildMetadata({
       canonical: `/${locale}${path}`,
       languages: {
         ...Object.fromEntries(routing.locales.map((l) => [l, `/${l}${path}`])),
-        'x-default': `/${routing.defaultLocale}${path}`,
+        'x-default': `/${defaultLocale}${path}`,
       },
     },
     openGraph: {
-      type: 'website',
       siteName,
       title: fullTitle,
       description,
       url: `/${locale}${path}`,
       locale: ogLocales[locale],
-      alternateLocale: routing.locales
+      alternateLocale: locales
         .filter((l) => l !== locale)
         .map((l) => ogLocales[l]),
+      ...(article
+        ? {
+            type: 'article',
+            publishedTime: article.publishedTime,
+            ...(article.image && { images: [article.image] }),
+          }
+        : { type: 'website' }),
     },
   };
 }
