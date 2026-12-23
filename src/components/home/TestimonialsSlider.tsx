@@ -57,7 +57,7 @@ export default function TestimonialsSlider({
         </div>
       </div>
 
-      <div className="mt-6 flex justify-center gap-2" role="tablist">
+      <div className="mt-4 flex justify-center gap-1" role="tablist">
         {items.map((item, i) => (
           <button
             key={item.id}
@@ -66,10 +66,14 @@ export default function TestimonialsSlider({
             aria-selected={i === selected}
             aria-label={`${i + 1} / ${items.length}`}
             onClick={() => emblaApi?.scrollTo(i)}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              i === selected ? 'w-6 bg-accent' : 'w-2 bg-line'
-            }`}
-          />
+            className="flex h-6 min-w-6 items-center justify-center"
+          >
+            <span
+              className={`h-2 rounded-full transition-all duration-300 ${
+                i === selected ? 'w-6 bg-accent' : 'w-2 bg-line'
+              }`}
+            />
+          </button>
         ))}
       </div>
     </div>
