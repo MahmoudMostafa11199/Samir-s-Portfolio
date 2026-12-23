@@ -1,75 +1,88 @@
 import BlogHeader from '@/components/blog/BlogHeader';
+import ParagraphSection from '@/components/blog/ParagraphSection';
+import ReadingProgress from '@/components/blog/ReadingProgress';
 import ContactBand from '@/components/layout/ContactBand';
 import NextLink from '@/components/ui/NextLink';
-import Placeholder from '@/components/ui/Placeholder';
 import { routing } from '@/i18n/routing';
-import { placeholderPosts } from '@/utils/constants';
+import { getPosts } from '@/libs/apiBlogs';
+import { Locale } from '@/types/types';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 
 //
 export const revalidate = 86400;
 
-type Props = { params: Promise<{ locale: string; slug: string }> };
+type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
-export function generateStaticParams() {
-  return routing.locales.flatMap((locale) =>
-    placeholderPosts.map(({ slug }) => ({ locale, slug })),
+export async function generateStaticParams() {
+  const params = await Promise.all(
+    routing.locales.map(async (locale) => {
+      const { posts } = await getPosts(locale);
+
+      return posts.map(({ slug }) => ({ locale, slug }));
+    }),
   );
+
+  return params.flat();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const post = placeholderPosts.find((p) => p.slug === slug);
+  const { locale, slug } = await params;
+  const { posts } = await getPosts(locale);
+  const post = posts.find((p) => p.slug === slug);
 
   return post ? { title: post.title, description: post.excerpt } : {};
 }
 
 export default async function BlogPostPage({ params }: Props) {
+  const t = await getTranslations('Blog');
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const index = placeholderPosts.findIndex((p) => p.slug === slug);
+  const { posts } = await getPosts(locale);
+
+  const index = posts.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
 
-  const post = placeholderPosts[index];
-  const next = placeholderPosts[(index + 1) % placeholderPosts.length];
-
-  const t = await getTranslations('Blog');
+  const post = posts[index];
+  const next = posts[(index + 1) % posts.length];
 
   return (
     <>
       {/* Header */}
+      <ReadingProgress />
+
       <BlogHeader post={post} />
 
       {/* Cover */}
-      <div className="container">
-        <Placeholder label={t('cover')} />
-      </div>
+      {post.cover && (
+        <div className="container mb-8">
+          <Image
+            src={post.cover}
+            alt={post.slug}
+            width={1920}
+            height={900}
+            quality={90}
+            sizes="100vw"
+            className="h-auto w-full rounded-xl border border-line"
+          />
+        </div>
+      )}
 
       {/* Body (placeholder, will come from Firebase later) */}
-      <article className="container py-20 md:py-26">
-        <div className="mx-auto max-w-180 space-y-6 text-[17px] leading-8 text-muted">
-          <p>{t('paragraph')}</p>
-          <p>{t('paragraph')}</p>
+      <div className="container py-10 md:py-16">
+        <ParagraphSection content={post.content} />
 
-          <h2 className="pt-6 text-2xl leading-8 font-semibold text-ink">
-            {t('sectionHeading')}
-          </h2>
-
-          <p>{t('paragraph')}</p>
-          <p>{t('paragraph')}</p>
-        </div>
-      </article>
-
-      {/* Next article */}
-      <div className="container pb-20 md:pb-28">
-        <NextLink
-          href={`/blog/${next.slug}`}
-          title={next.title}
-          eyebrow={t('nextEyebrow')}
-        />
+        {/* Next article */}
+        {posts.length > 1 && (
+          <NextLink
+            href={`/blog/${next.slug}`}
+            title={next.title}
+            eyebrow={t('nextEyebrow')}
+          />
+        )}
       </div>
 
       <ContactBand />

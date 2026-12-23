@@ -26,7 +26,7 @@ export default async function BlogLayout({ children, params }: Props) {
           <h1 className="max-w-212.5 text-[38px] leading-11.25 font-semibold tracking-[-1.5px] md:text-5xl md:leading-13.5 rtl:tracking-normal">
             {t('title')}
           </h1>
-          <p className="mt-4.5 text-lg text-muted">{t('intro')}</p>
+          {/* <p className="mt-4.5 text-lg text-muted">{t('intro')}</p> */}
         </div>
       </section>
 

@@ -53,17 +53,21 @@ export const getCategories = cache(async (locale: Locale) => {
 //
 export const getPosts = cache(
   async (
-    page: number,
     locale: Locale,
+    page: number | null = null,
   ): Promise<{ count: number | null; posts: BlogPost[] }> => {
-    const from = (page - 1) * PAGE_SIZE;
-
-    const { data, count, error } = await supabase
+    let query = supabase
       .from('articles')
       .select('*, category:categories(*)', { count: 'exact' })
       .eq('is_published', true)
-      .order('published_at', { ascending: true })
-      .range(from, from + PAGE_SIZE - 1);
+      .order('published_at', { ascending: false });
+
+    if (page) {
+      const from = (page - 1) * PAGE_SIZE;
+      query = query.range(from, from + PAGE_SIZE - 1);
+    }
+
+    const { data, count, error } = await query;
 
     if (error) {
       console.error(error);

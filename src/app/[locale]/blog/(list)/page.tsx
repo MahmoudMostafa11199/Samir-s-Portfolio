@@ -37,7 +37,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
 
   const currentPage = Number(page) || 1;
 
-  const { posts, count } = await getPosts(currentPage, locale);
+  const { posts, count } = await getPosts(locale, currentPage);
 
   if (!count)
     return (

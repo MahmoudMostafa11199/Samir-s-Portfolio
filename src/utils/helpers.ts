@@ -1,5 +1,10 @@
 import { getSiteSettings } from '@/libs/apiSetting';
-import { BUCKET, contactLinks, SUPABASE_URL } from './constants';
+import {
+  BUCKET,
+  contactLinks,
+  SUPABASE_URL,
+  WORDS_PER_MINUTE,
+} from './constants';
 import { Locale } from '@/types/types';
 import { getLocale } from 'next-intl/server';
 
@@ -81,5 +86,5 @@ export function getImageUrl(path?: string | null, fallback?: string | null) {
 //
 export function getReadTime(content: string | null | undefined) {
   const words = content?.trim().split(/\s+/).filter(Boolean).length ?? 0;
-  return Math.max(1, Math.ceil(words / 200));
+  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 }

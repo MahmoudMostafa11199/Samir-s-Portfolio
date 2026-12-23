@@ -1,4 +1,5 @@
 export const PAGE_SIZE = 9;
+export const WORDS_PER_MINUTE = 150;
 
 export const PAGE_LINKS: { key: string; href: string }[] = [
   { key: 'home', href: '/' },
