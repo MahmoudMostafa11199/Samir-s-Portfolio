@@ -61,3 +61,25 @@ export function buildArticleSchema(
     },
   };
 }
+
+//
+export function buildCaseStudySchema(
+  locale: 'en' | 'ar',
+  item: { slug: string; title: string; summary?: string; context?: string },
+  image?: string,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: item.title,
+    description: item.context || item.summary,
+    inLanguage: locale,
+    mainEntityOfPage: `${SITE_URL}/${locale}/caseStudies/${item.slug}`,
+    ...(image && { image }),
+    author: {
+      '@type': 'Person',
+      name: locale === 'ar' ? 'سمير مصطفى' : 'Samir Mustafa',
+      url: `${SITE_URL}/${locale}/about`,
+    },
+  };
+}

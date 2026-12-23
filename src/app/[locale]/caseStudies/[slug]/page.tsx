@@ -3,6 +3,7 @@ import CaseMeta from '@/components/case-studies/CaseMeta';
 import CaseStory from '@/components/case-studies/CaseStory';
 import MetricsBand from '@/components/case-studies/MetricsBand';
 import ContactBand from '@/components/layout/ContactBand';
+import JsonLd from '@/components/seo/JsonLd';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
 import NextLink from '@/components/ui/NextLink';
 import QuoteCard from '@/components/ui/QuoteCard';
@@ -10,6 +11,7 @@ import { routing } from '@/i18n/routing';
 import { getCaseStudies } from '@/libs/apiCaseStudies';
 import { Locale } from '@/types/types';
 import { getImageUrl } from '@/utils/helpers';
+import { buildCaseStudySchema } from '@/utils/schema';
 import { buildMetadata } from '@/utils/seo';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -68,6 +70,10 @@ export default async function Page({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={buildCaseStudySchema(locale, item, imageUrl || undefined)}
+      />
+
       {/* Intro */}
       <CaseHeader item={item} />
 
