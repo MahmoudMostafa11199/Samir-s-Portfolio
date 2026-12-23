@@ -16,14 +16,14 @@ export default function Logo() {
         alt="Samir Mustafa"
         width={62}
         height={62}
-        className="block size-15.5 dark:hidden"
+        className="block size-auto dark:hidden"
       />
       <Image
         src="/images/logo-dark.png"
         alt="Samir Mustafa"
         width={62}
         height={62}
-        className="hidden size-15.5 dark:block"
+        className="hidden size-auto dark:block"
       />
     </>
   );
