@@ -51,6 +51,29 @@ export const getCategories = cache(async (locale: Locale) => {
 });
 
 //
+export const getPostsCount = async (catId: string | null = null) => {
+  //
+  let query = supabase
+    .from('articles')
+    .select('id', { count: 'exact', head: true })
+    .eq('is_published', true);
+
+  //
+  if (catId) {
+    query = query.eq('category_id', catId);
+  }
+
+  //
+  const { count, error } = await query;
+
+  //
+  if (error) console.error(error);
+
+  //
+  return count ?? 0;
+};
+
+//
 export const getPosts = cache(
   async (
     locale: Locale,

@@ -1,10 +1,14 @@
 import BlogList from '@/components/blog/BlogList';
 import EmptyState from '@/components/ui/EmptyState';
 import Pagination from '@/components/ui/Pagination';
-import { routing } from '@/i18n/routing';
-import { getCategories, getPostsByCategoryId } from '@/libs/apiBlogs';
+import {
+  getCategories,
+  getPostsByCategoryId,
+  getPostsCount,
+} from '@/libs/apiBlogs';
 import { Locale } from '@/types/types';
-import { PAGE_SIZE } from '@/utils/constants';
+import { BLOG_LOCALES, PAGE_SIZE } from '@/utils/constants';
+import { getPage } from '@/utils/helpers';
 import { buildMetadata } from '@/utils/seo';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -19,8 +23,8 @@ type Props = {
 
 export async function generateStaticParams() {
   const params = await Promise.all(
-    routing.locales.map(async (locale) => {
-      const categories = await getCategories(locale);
+    BLOG_LOCALES.map(async (locale) => {
+      const categories = await getCategories(locale as Locale);
 
       return categories.map(({ slug }) => ({ locale, slug }));
     }),
@@ -43,6 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: category.name || '',
     description: t('categoryDescription', { name: category.name! }),
     path: `/blog/category/${slug}`,
+    locales: BLOG_LOCALES,
   });
 }
 
@@ -56,7 +61,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const category = categories.find((c) => c.slug === slug);
   if (!category) notFound();
 
-  const currentPage = Number(page) || 1;
+  const total = await getPostsCount(category.id);
+  const { currentPage, totalPages } = getPage(page, total, PAGE_SIZE);
 
   const { posts, count } = await getPostsByCategoryId(
     category.id,
@@ -64,14 +70,13 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     locale,
   );
 
-  if (!count)
+  if (!count) {
     return (
       <section className="container py-10">
         <EmptyState title={t('empty.title')} body={t('empty.body')} />
       </section>
     );
-
-  const totalPages = Math.ceil(count / PAGE_SIZE);
+  }
 
   return (
     <section className="container pt-12 pb-20 md:pt-16 md:pb-28">
