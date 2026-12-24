@@ -2,7 +2,6 @@ import CaseList from '@/components/case-studies/CaseList';
 import ContactBand from '@/components/layout/ContactBand';
 import EmptyState from '@/components/ui/EmptyState';
 import Pagination from '@/components/ui/Pagination';
-import { redirect } from '@/i18n/navigation';
 import { getCaseStudies, getCaseStudiesCount } from '@/libs/apiCaseStudies';
 import { Locale } from '@/types/types';
 import { PAGE_SIZE } from '@/utils/constants';
