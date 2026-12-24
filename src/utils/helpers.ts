@@ -1,12 +1,13 @@
+import { redirect } from '@/i18n/navigation';
 import { getSiteSettings } from '@/libs/apiSetting';
+import { Locale } from '@/types/types';
+import { getLocale } from 'next-intl/server';
 import {
   BUCKET,
   contactLinks,
   SUPABASE_URL,
   WORDS_PER_MINUTE,
 } from './constants';
-import { Locale } from '@/types/types';
-import { getLocale } from 'next-intl/server';
 
 //
 export const getContactHrefs = async () => {
@@ -87,4 +88,31 @@ export function getImageUrl(path?: string | null, fallback?: string | null) {
 export function getReadTime(content: string | null | undefined) {
   const words = content?.trim().split(/\s+/).filter(Boolean).length ?? 0;
   return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
+}
+
+//
+export function getPage(
+  page: number | string | undefined,
+  total: number,
+  pageSize: number,
+) {
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const currentPage = Math.min(
+    Math.max(1, Math.floor(Number(page) || 1)),
+    totalPages,
+  );
+
+  return { currentPage, totalPages };
+}
+
+//
+export function redirectInvalidPage(
+  page: string | undefined,
+  currentPage: number,
+  pathname: string,
+  locale: Locale,
+) {
+  if (page !== undefined && page !== String(currentPage)) {
+    redirect({ href: { pathname, query: { page: currentPage } }, locale });
+  }
 }
