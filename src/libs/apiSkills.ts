@@ -9,7 +9,10 @@ export const getTools = async (locale: Locale) => {
     .eq('published', true)
     .order('created_at');
 
-  if (error) console.error(error);
+  if (error) {
+    console.error(error);
+    throw new Error('Failed to load tools');
+  }
 
   const tools = data?.map((tool) => {
     return {
@@ -28,7 +31,10 @@ export const getSkillsAndTools = async (locale: Locale) => {
     .eq('published', true)
     .order('created_at');
 
-  if (error) console.error(error);
+  if (error) {
+    console.error(error);
+    throw new Error('Failed to load skills and tools');
+  }
 
   const skills: string[] = [];
   const tools: string[] = [];

@@ -28,6 +28,7 @@ export const getExperiences = async (locale: Locale): Promise<Experience[]> => {
 
   if (error) {
     console.error(error);
+    throw new Error('Failed to load experiences');
   }
 
   return (data ?? []).map((exp) => normalizeExperience(exp, locale));

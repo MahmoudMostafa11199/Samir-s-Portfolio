@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 import { ReactNode } from 'react';
 
-type Props = { children: ReactNode; params: Promise<{ locale: string }> };
+type Props = { children: ReactNode; params: Promise<{ locale: Locale }> };
 
 export default async function BlogLayout({ children, params }: Props) {
   const { locale } = await params;
@@ -14,7 +14,7 @@ export default async function BlogLayout({ children, params }: Props) {
 
   const t = await getTranslations('Blog');
 
-  const categories = await getCategories(locale as Locale);
+  const categories = await getCategories(locale).catch(() => []);
 
   if (locale !== 'ar') redirect('/en');
 
@@ -30,7 +30,7 @@ export default async function BlogLayout({ children, params }: Props) {
         </div>
       </section>
 
-      <CategoryFilter categories={categories} />
+      {categories.length > 0 && <CategoryFilter categories={categories} />}
 
       {children}
 

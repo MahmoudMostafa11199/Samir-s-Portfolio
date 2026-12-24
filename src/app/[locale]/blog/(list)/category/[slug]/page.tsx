@@ -24,7 +24,7 @@ type Props = {
 export async function generateStaticParams() {
   const params = await Promise.all(
     BLOG_LOCALES.map(async (locale) => {
-      const categories = await getCategories(locale as Locale);
+      const categories = await getCategories(locale as Locale).catch(() => []);
 
       return categories.map(({ slug }) => ({ locale, slug }));
     }),

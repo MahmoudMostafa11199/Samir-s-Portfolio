@@ -26,7 +26,10 @@ type Props = { params: Promise<{ locale: Locale; slug: string }> };
 export async function generateStaticParams() {
   const params = await Promise.all(
     routing.locales.map(async (locale) => {
-      const { data: items } = await getCaseStudies(locale);
+      const { data: items } = await getCaseStudies(locale).catch(() => ({
+        data: [],
+        count: 0,
+      }));
 
       return items.map(({ slug }) => ({ locale, slug }));
     }),

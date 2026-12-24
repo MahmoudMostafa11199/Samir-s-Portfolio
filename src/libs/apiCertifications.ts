@@ -28,6 +28,7 @@ export const getCertifications = async (
 
   if (error) {
     console.error(error);
+    return [];
   }
 
   return (data ?? [])

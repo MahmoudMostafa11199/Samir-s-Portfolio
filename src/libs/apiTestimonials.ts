@@ -21,7 +21,7 @@ export const getTestimonials = async (locale: Locale) => {
 
   if (error) {
     console.error(error);
-    return [];
+    throw new Error('Failed to load testimonials');
   }
 
   return (data ?? []).map((t) => mapToTestimonial(t, locale));

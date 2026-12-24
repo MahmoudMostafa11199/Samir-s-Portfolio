@@ -26,7 +26,10 @@ export const getEducations = async (locale: Locale): Promise<Education[]> => {
     .select('*')
     .order('sort_order', { ascending: true });
 
-  if (error) console.error(error);
+  if (error) {
+    console.error(error);
+    return [];
+  }
 
   return (data ?? []).map((edu) => normalizeEducation(edu, locale));
 };

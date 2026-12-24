@@ -42,7 +42,10 @@ export const getCaseStudiesCount = async () => {
     .select('id', { count: 'exact', head: true })
     .eq('published', true);
 
-  if (error) console.error(error);
+  if (error || count === null) {
+    console.error(error ?? 'count is null');
+    throw new Error('Failed to load case studies count');
+  }
 
   return count ?? 0;
 };
@@ -71,7 +74,7 @@ export const getCaseStudies = cache(
 
     if (error) {
       console.error(error);
-      return { data: [], count };
+      throw new Error('Failed to load case studies');
     }
 
     return {
@@ -93,7 +96,7 @@ export const getCaseStudyBySlug = cache(
 
     if (error) {
       console.error(error);
-      return null;
+      throw new Error('Failed to load case studies');
     }
 
     return data ? normalizeCase(data, locale) : null;

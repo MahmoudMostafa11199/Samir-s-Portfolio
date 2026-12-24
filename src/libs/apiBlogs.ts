@@ -38,7 +38,7 @@ export const getCategories = cache(async (locale: Locale) => {
 
   if (error) {
     console.error(error);
-    return [];
+    throw new Error('Failed to load categories');
   }
 
   const mapTocategory = (row: CategoryType) => ({
@@ -67,7 +67,10 @@ export const getPostsCount = async (catId: string | null = null) => {
   const { count, error } = await query;
 
   //
-  if (error) console.error(error);
+  if (error || count === null) {
+    console.error(error);
+    throw new Error('Failed to load posts count');
+  }
 
   //
   return count ?? 0;
@@ -94,7 +97,7 @@ export const getPosts = cache(
 
     if (error) {
       console.error(error);
-      return { count, posts: [] };
+      throw new Error('Failed to load posts');
     }
 
     return {
@@ -123,7 +126,7 @@ export const getPostsByCategoryId = cache(
 
     if (error) {
       console.error(error);
-      return { count, posts: [] };
+      throw new Error('Failed to load posts');
     }
 
     return {
@@ -145,7 +148,7 @@ export const getPost = cache(
 
     if (error) {
       console.error(error);
-      return null;
+      throw new Error('Failed to load post');
     }
 
     return data ? mapToBlogPost(data, locale) : null;
