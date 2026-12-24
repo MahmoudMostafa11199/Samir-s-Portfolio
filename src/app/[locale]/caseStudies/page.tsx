@@ -1,8 +1,12 @@
 import CaseList from '@/components/case-studies/CaseList';
 import ContactBand from '@/components/layout/ContactBand';
 import EmptyState from '@/components/ui/EmptyState';
-import { getCaseStudies } from '@/libs/apiCaseStudies';
+import Pagination from '@/components/ui/Pagination';
+import { redirect } from '@/i18n/navigation';
+import { getCaseStudies, getCaseStudiesCount } from '@/libs/apiCaseStudies';
 import { Locale } from '@/types/types';
+import { PAGE_SIZE } from '@/utils/constants';
+import { getPage, redirectInvalidPage } from '@/utils/helpers';
 import { buildMetadata } from '@/utils/seo';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -11,7 +15,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 export const revalidate = 43200;
 
 type Props = {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: Locale }>;
   searchParams: Promise<{ page?: string }>;
 };
 
@@ -35,9 +39,16 @@ export default async function CaseStudies({ params, searchParams }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations('CaseStudiesPage');
-  const { data: caseStudies, count } = await getCaseStudies(locale as Locale);
 
-  const currentPage = Number(page) || 1;
+  const total = await getCaseStudiesCount();
+  const { currentPage, totalPages } = getPage(page, total, PAGE_SIZE);
+
+  redirectInvalidPage(page, currentPage, '/caseStudies', locale);
+
+  const { data: caseStudies, count } = await getCaseStudies(
+    locale,
+    currentPage,
+  );
 
   if (!count) {
     return (
@@ -68,7 +79,13 @@ export default async function CaseStudies({ params, searchParams }: Props) {
         </div>
       </section>
 
-      <CaseList cases={caseStudies} page={currentPage} />
+      <section className="container pt-12 pb-20 md:pt-16 md:pb-28">
+        <CaseList cases={caseStudies} count={count} currentPage={currentPage} />
+
+        {count > PAGE_SIZE && (
+          <Pagination currentPage={currentPage} totalPages={totalPages} />
+        )}
+      </section>
 
       <ContactBand />
     </>
