@@ -3,7 +3,7 @@ import EmptyState from '@/components/ui/EmptyState';
 import Pagination from '@/components/ui/Pagination';
 import { getPosts, getPostsCount } from '@/libs/apiBlogs';
 import { Locale } from '@/types/types';
-import { PAGE_SIZE } from '@/utils/constants';
+import { BLOG_LOCALES, PAGE_SIZE } from '@/utils/constants';
 import { getPage, redirectInvalidPage } from '@/utils/helpers';
 import { buildMetadata } from '@/utils/seo';
 import { Metadata } from 'next';
@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: tNav('blog'),
     description: t('blogDescription'),
     path: '/blog',
+    locales: BLOG_LOCALES,
   });
 }
 
