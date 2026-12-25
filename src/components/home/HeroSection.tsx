@@ -32,8 +32,25 @@ export default async function HeroSection({ data }: Props) {
             ))}
           </p>
 
-          <h1 className="mt-2 mb-3 text-[44px] leading-12.5 font-semibold tracking-[-2.5px] md:text-[60px] md:leading-16.5 rtl:tracking-normal">
-            {data?.name ?? t('name')}
+          <h1 className="mb-6 text-[44px] leading-12.5 font-semibold tracking-[-2.5px] md:text-[60px] md:leading-16.5 rtl:tracking-normal">
+            <span className="relative inline-block">
+              {data?.name ?? t('name')}
+              <svg
+                aria-hidden
+                viewBox="0 0 240 30"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-x-0 -bottom-2 h-[0.28em] w-full text-accent"
+                fill="none"
+              >
+                <path
+                  d="M4 6C60 26 180 26 236 6"
+                  stroke="currentColor"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+            </span>
           </h1>
           <p className="mb-5 text-lg leading-7 text-accent md:text-xl">
             {data?.headline ?? t('role')}
@@ -62,6 +79,30 @@ export default async function HeroSection({ data }: Props) {
         </div>
 
         <div className="relative flex h-102.5 w-full items-center justify-center md:h-110 md:w-100 md:justify-self-end">
+          {/* Circles */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          >
+            <div className="absolute size-140 rounded-full border border-[color-mix(in_srgb,var(--accent)_14%,transparent)]" />
+            <div className="absolute size-107.5 rounded-full border border-[color-mix(in_srgb,var(--accent)_26%,transparent)]" />
+            <div className="absolute size-82.5 rounded-full bg-[color-mix(in_srgb,var(--accent)_10%,transparent)]" />
+          </div>
+
+          {/* Poinst */}
+          <span
+            aria-hidden
+            className="absolute inset-s-2 top-6 size-2.5 rounded-full bg-[color-mix(in_srgb,var(--accent)_70%,transparent)]"
+          />
+          <span
+            aria-hidden
+            className="absolute inset-s-10 top-20 size-1.5 rounded-full bg-[color-mix(in_srgb,var(--accent)_45%,transparent)]"
+          />
+          <span
+            aria-hidden
+            className="absolute inset-e-4 bottom-8 size-2 rounded-full bg-[color-mix(in_srgb,var(--accent)_60%,transparent)]"
+          />
+
           <div className="absolute size-110 rounded-full blur-[18px] bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_24%,transparent),transparent_68%)]" />
           <div className="relative z-10 h-93.75 w-75 overflow-hidden md:h-100 md:w-[320px]">
             <Image
