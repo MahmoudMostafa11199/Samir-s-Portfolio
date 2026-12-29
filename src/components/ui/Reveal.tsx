@@ -12,7 +12,7 @@ type Props = {
 };
 
 const offsets = {
-  bottom: { x: 0, y: 100 },
+  bottom: { x: 0, y: 40 },
   left: { x: -40, y: 0 },
   right: { x: 40, y: 0 },
 };
