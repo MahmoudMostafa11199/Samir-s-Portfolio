@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { SectionHeading } from '../ui/SectionHeading';
 import Faq from '../ui/Faq';
+import { Reveal } from '../ui/Reveal';
 
 type FaqItem = { q: string; a: string };
 
@@ -14,7 +15,9 @@ export default async function FaqSection() {
 
       <div className="mt-8 divide-y divide-line border-y border-line">
         {items.map((item) => (
-          <Faq key={item.q} question={item.q} answer={item.a} />
+          <Reveal key={item.q}>
+            <Faq question={item.q} answer={item.a} />
+          </Reveal>
         ))}
       </div>
     </section>

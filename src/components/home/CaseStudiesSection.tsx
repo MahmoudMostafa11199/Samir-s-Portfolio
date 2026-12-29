@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import CaseCard from '../case-studies/CaseCard';
 import { Button } from '../ui/Button';
 import { SectionHeading } from '../ui/SectionHeading';
+import { Reveal } from '../ui/Reveal';
 
 export default async function CaseStudiesSection() {
   const t = await getTranslations('HomeSections');
@@ -32,8 +33,10 @@ export default async function CaseStudiesSection() {
       </div>
 
       <div className="grid grid-cols-1 gap-4.5 md:grid-cols-3">
-        {cases.slice(0, 3).map((item) => (
-          <CaseCard key={item.id} item={item} />
+        {cases.slice(0, 3).map((item, i) => (
+          <Reveal key={item.id} delay={(i % 3) * 0.1}>
+            <CaseCard item={item} />
+          </Reveal>
         ))}
       </div>
     </section>

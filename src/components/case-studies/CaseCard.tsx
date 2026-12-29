@@ -15,7 +15,7 @@ export default function CaseCard({ item, priority }: Props) {
   const imageUrl = getImageUrl(heroImage);
 
   return (
-    <article className="group relative overflow-hidden rounded-xl border border-line bg-card transition-colors duration-200 hover:border-accent">
+    <article className="group relative h-full overflow-hidden rounded-xl border border-line bg-card transition-colors duration-200 hover:border-accent">
       <div className="mono relative flex h-45 items-center justify-center border-b border-line bg-placeholder text-[13px] text-muted">
         {imageUrl ? (
           <Image

@@ -3,6 +3,7 @@ import { SectionHeading } from '../ui/SectionHeading';
 import { Chip } from '../ui/Chip';
 import { getTools } from '@/libs/apiSkills';
 import { Locale } from '@/types/types';
+import { Reveal } from '../ui/Reveal';
 
 export default async function ToolsSection() {
   const locale = (await getLocale()) as Locale;
@@ -18,7 +19,9 @@ export default async function ToolsSection() {
 
       <div className="mt-6 flex flex-wrap gap-3">
         {tools.map((tool) => (
-          <Chip key={tool.name}>{tool.name}</Chip>
+          <Reveal key={tool.name}>
+            <Chip>{tool.name}</Chip>
+          </Reveal>
         ))}
       </div>
     </section>

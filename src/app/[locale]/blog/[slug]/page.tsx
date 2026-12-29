@@ -4,6 +4,7 @@ import ReadingProgress from '@/components/blog/ReadingProgress';
 import ContactBand from '@/components/layout/ContactBand';
 import JsonLd from '@/components/seo/JsonLd';
 import NextLink from '@/components/ui/NextLink';
+import { Reveal } from '@/components/ui/Reveal';
 import { getPosts } from '@/libs/apiBlogs';
 import { Locale } from '@/types/types';
 import { BLOG_LOCALES } from '@/utils/constants';
@@ -103,11 +104,13 @@ export default async function BlogPostPage({ params }: Props) {
 
         {/* Next article */}
         {posts.length > 1 && (
-          <NextLink
-            href={`/blog/${next.slug}`}
-            title={next.title}
-            eyebrow={t('nextEyebrow')}
-          />
+          <Reveal>
+            <NextLink
+              href={`/blog/${next.slug}`}
+              title={next.title}
+              eyebrow={t('nextEyebrow')}
+            />
+          </Reveal>
         )}
       </div>
 

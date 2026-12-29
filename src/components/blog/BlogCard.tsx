@@ -12,7 +12,7 @@ export default function BlogCard({ post }: BlogCardProps) {
   const format = useFormatter();
 
   return (
-    <article className="group relative overflow-hidden rounded-xl border border-line bg-card transition-colors duration-200 hover:border-accent">
+    <article className="group relative h-full overflow-hidden rounded-xl border border-line bg-card transition-colors duration-200 hover:border-accent">
       <div className="mono relative flex h-45 items-center justify-center border-b border-line bg-placeholder text-[13px] text-muted">
         {post.cover ? (
           <Image

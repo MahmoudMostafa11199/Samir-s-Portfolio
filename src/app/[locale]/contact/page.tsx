@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/ui/Reveal';
 import { getSiteSettings } from '@/libs/apiSetting';
 import { Locale } from '@/types/types';
 import { getContactHrefs } from '@/utils/helpers';
@@ -100,41 +101,40 @@ export default async function Contact({ params }: Props) {
         </div>
 
         <div className="max-w-205 border-t border-line">
-          {methods.map(({ key, icon: Icon, value, href, external }) => (
-            <article
-              key={key}
-              className="grid grid-cols-[46px_1fr] items-center gap-4.5 border-b border-line py-6 md:grid-cols-[48px_1fr_auto]"
-            >
-              <span className="flex size-10.5 items-center justify-center rounded-lg border border-line text-accent">
-                <Icon size={20} aria-hidden="true" />
-              </span>
-
-              <div className="flex flex-col gap-1.25">
-                <span className="text-xs tracking-[.08em] text-muted uppercase rtl:tracking-normal">
-                  {t(key)}
+          {methods.map(({ key, icon: Icon, value, href, external }, i) => (
+            <Reveal key={key} delay={i * 0.08}>
+              <article className="grid grid-cols-[46px_1fr] items-center gap-4.5 border-b border-line py-6 md:grid-cols-[48px_1fr_auto]">
+                <span className="flex size-10.5 items-center justify-center rounded-lg border border-line text-accent">
+                  <Icon size={20} aria-hidden="true" />
                 </span>
-                <strong dir="ltr" className="text-start text-base">
-                  {value}
-                </strong>
-              </div>
 
-              <a
-                href={href}
-                {...(external && {
-                  target: '_blank',
-                  rel: 'noopener noreferrer',
-                })}
-                aria-label={`${t('connect')}: ${t(key)}`}
-                className="col-start-2 inline-flex items-center gap-2 font-semibold text-accent transition-all duration-200 hover:gap-3 md:col-start-auto"
-              >
-                {t('connect')}
-                <ArrowRightIcon
-                  size={17}
-                  className="rtl:-scale-x-100"
-                  aria-hidden="true"
-                />
-              </a>
-            </article>
+                <div className="flex flex-col gap-1.25">
+                  <span className="text-xs tracking-[.08em] text-muted uppercase rtl:tracking-normal">
+                    {t(key)}
+                  </span>
+                  <strong dir="ltr" className="text-start text-base">
+                    {value}
+                  </strong>
+                </div>
+
+                <a
+                  href={href}
+                  {...(external && {
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                  })}
+                  aria-label={`${t('connect')}: ${t(key)}`}
+                  className="col-start-2 inline-flex items-center gap-2 font-semibold text-accent transition-all duration-200 hover:gap-3 md:col-start-auto"
+                >
+                  {t('connect')}
+                  <ArrowRightIcon
+                    size={17}
+                    className="rtl:-scale-x-100"
+                    aria-hidden="true"
+                  />
+                </a>
+              </article>
+            </Reveal>
           ))}
         </div>
 

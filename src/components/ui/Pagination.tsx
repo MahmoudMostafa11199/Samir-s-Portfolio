@@ -3,6 +3,7 @@
 import { Link, usePathname } from '@/i18n/navigation';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
+import { Reveal } from './Reveal';
 
 type PaginationProps = {
   currentPage: number;
@@ -28,37 +29,39 @@ export default function Pagination({
   const disabledClass = 'pointer-events-none opacity-40';
 
   return (
-    <div className="flex items-center justify-center gap-2 mt-12">
-      <Link
-        href={createPageHref(Math.max(1, currentPage - 1))}
-        aria-disabled={currentPage === 1}
-        className={`${arrowClass} ${currentPage === 1 ? disabledClass : ''}`}
-      >
-        <ChevronLeftIcon className="size-4 rtl:rotate-180" />
-      </Link>
-
-      {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+    <Reveal>
+      <div className="flex items-center justify-center gap-2 mt-12">
         <Link
-          key={p}
-          href={createPageHref(p)}
-          aria-current={p === currentPage ? 'page' : undefined}
-          className={`mono flex size-9 items-center justify-center rounded-lg border text-sm font-medium transition-colors ${
-            p === currentPage
-              ? 'border-accent bg-accent/10 text-accent'
-              : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-accent'
-          }`}
+          href={createPageHref(Math.max(1, currentPage - 1))}
+          aria-disabled={currentPage === 1}
+          className={`${arrowClass} ${currentPage === 1 ? disabledClass : ''}`}
         >
-          {p}
+          <ChevronLeftIcon className="size-4 rtl:rotate-180" />
         </Link>
-      ))}
 
-      <Link
-        href={createPageHref(Math.min(totalPages, currentPage + 1))}
-        aria-disabled={currentPage === totalPages}
-        className={`${arrowClass} ${currentPage === totalPages ? disabledClass : ''}`}
-      >
-        <ChevronRightIcon className="size-4 rtl:rotate-180" />
-      </Link>
-    </div>
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+          <Link
+            key={p}
+            href={createPageHref(p)}
+            aria-current={p === currentPage ? 'page' : undefined}
+            className={`mono flex size-9 items-center justify-center rounded-lg border text-sm font-medium transition-colors ${
+              p === currentPage
+                ? 'border-accent bg-accent/10 text-accent'
+                : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-accent'
+            }`}
+          >
+            {p}
+          </Link>
+        ))}
+
+        <Link
+          href={createPageHref(Math.min(totalPages, currentPage + 1))}
+          aria-disabled={currentPage === totalPages}
+          className={`${arrowClass} ${currentPage === totalPages ? disabledClass : ''}`}
+        >
+          <ChevronRightIcon className="size-4 rtl:rotate-180" />
+        </Link>
+      </div>
+    </Reveal>
   );
 }

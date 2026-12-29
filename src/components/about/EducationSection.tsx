@@ -3,6 +3,7 @@ import { getEducations } from '@/libs/apiEducations';
 import { cn } from '@/libs/utils';
 import { Locale } from '@/types/types';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { Reveal } from '../ui/Reveal';
 
 const certKeys = [
   'socialMediaManagement',
@@ -30,45 +31,48 @@ export default async function EducationSection() {
         <div className="space-y-3">
           {educations.length ? (
             educations.map((edu) => (
-              <article
-                key={edu.id}
-                className={cn(
-                  multiple && 'rounded-xl border border-line p-7.5',
-                )}
-              >
-                <h3
+              <Reveal key={edu.id}>
+                <article
                   className={cn(
-                    'mb-1 text-xl font-semibold',
-                    !multiple && 'mt-5',
+                    multiple && 'rounded-xl border border-line p-7.5',
                   )}
                 >
-                  {edu.degree}
-                </h3>
-                <p className="text-sm leading-5.5 text-muted">{edu.field}</p>
-                <p className="text-sm leading-5.5 text-muted">
-                  {edu.institution}
-                </p>
-                <time className="mono mt-5 inline-block text-[13px] text-accent">
-                  {edu.period}
-                </time>
-              </article>
+                  <h3
+                    className={cn(
+                      'mb-1 text-xl font-semibold',
+                      !multiple && 'mt-5',
+                    )}
+                  >
+                    {edu.degree}
+                  </h3>
+                  <p className="text-sm leading-5.5 text-muted">{edu.field}</p>
+                  <p className="text-sm leading-5.5 text-muted">
+                    {edu.institution}
+                  </p>
+                  <time className="mono mt-5 inline-block text-[13px] text-accent">
+                    {edu.period}
+                  </time>
+                </article>
+              </Reveal>
             ))
           ) : (
             // TEMP fallback
-            <article>
-              <h3 className="mt-5 mb-1 text-xl font-semibold">
-                {t('education.degree')}
-              </h3>
-              <p className="text-sm leading-5.5 text-muted">
-                {t('education.field')}
-              </p>
-              <p className="text-sm leading-5.5 text-muted">
-                {t('education.university')}
-              </p>
-              <time className="mono mt-5 inline-block text-[13px] text-accent">
-                {t('education.period')}
-              </time>
-            </article>
+            <Reveal>
+              <article>
+                <h3 className="mt-5 mb-1 text-xl font-semibold">
+                  {t('education.degree')}
+                </h3>
+                <p className="text-sm leading-5.5 text-muted">
+                  {t('education.field')}
+                </p>
+                <p className="text-sm leading-5.5 text-muted">
+                  {t('education.university')}
+                </p>
+                <time className="mono mt-5 inline-block text-[13px] text-accent">
+                  {t('education.period')}
+                </time>
+              </article>
+            </Reveal>
           )}
         </div>
       </div>
@@ -77,9 +81,15 @@ export default async function EducationSection() {
         <p className="eyebrow">{t('certifications.eyebrow')}</p>
         <ul className="mt-5 list-disc ps-4.5 leading-[2.2] text-muted">
           {certifications.length
-            ? certifications.map((cert) => <li key={cert.id}>{cert.name}</li>)
+            ? certifications.map((cert) => (
+                <Reveal key={cert.id}>
+                  <li>{cert.name}</li>
+                </Reveal>
+              ))
             : certKeys.map((key) => (
-                <li key={key}>{t(`certifications.${key}`)}</li>
+                <Reveal key={key}>
+                  <li>{t(`certifications.${key}`)}</li>
+                </Reveal>
               ))}
         </ul>
       </article>

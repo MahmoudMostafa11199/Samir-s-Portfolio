@@ -3,6 +3,7 @@ import { Chip } from '../ui/Chip';
 import { SectionHeading } from '../ui/SectionHeading';
 import { getSkillsAndTools } from '@/libs/apiSkills';
 import { Locale } from '@/types/types';
+import { Reveal } from '../ui/Reveal';
 
 // TEMP fallback: remove when the site is improved
 const skillKeys = [
@@ -47,16 +48,20 @@ export default async function SkillSection() {
       <SectionHeading eyebrow={t('skillsEyebrow')} title={t('skillsTitle')} />
 
       {/* Skills */}
-      <div className="mt-6.5 flex flex-wrap gap-2.5">
+      <div className="mt-6.5 flex flex-wrap gap-2.5 gap-y-5">
         {skillList.map((key) => (
-          <Chip key={key}>{key}</Chip>
+          <Reveal key={key}>
+            <Chip key={key}>{key}</Chip>
+          </Reveal>
         ))}
       </div>
 
       {/* Tools */}
-      <div className="mt-6.5 flex flex-wrap gap-2.5">
+      <div className="mt-6.5 flex flex-wrap gap-2.5 gap-y-5">
         {toolList.map((tool) => (
-          <Chip key={tool}>{tool}</Chip>
+          <Reveal key={tool}>
+            <Chip>{tool}</Chip>
+          </Reveal>
         ))}
       </div>
     </section>

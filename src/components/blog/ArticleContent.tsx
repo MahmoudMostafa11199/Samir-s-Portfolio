@@ -48,7 +48,7 @@ export default function ArticleContent({ content }: { content: string }) {
                 {...(external
                   ? { target: '_blank', rel: 'noopener noreferrer' }
                   : {})}
-                dir="ltr"
+                dir="auto"
                 {...props}
               >
                 {children}

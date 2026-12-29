@@ -2,6 +2,7 @@ import { CaseStudy } from '@/types/case-studies';
 import { PAGE_SIZE } from '@/utils/constants';
 import { getTranslations } from 'next-intl/server';
 import CaseCard from './CaseCard';
+import { Reveal } from '../ui/Reveal';
 
 type Props = { cases: CaseStudy[]; count: number; currentPage: number };
 
@@ -32,7 +33,9 @@ export default async function CaseList({ cases, count, currentPage }: Props) {
 
       <div className="grid grid-cols-1 gap-x-4.5 gap-y-6 md:grid-cols-3">
         {cases.map((item, i) => (
-          <CaseCard key={item.slug} item={item} priority={i < 2} />
+          <Reveal key={item.slug} className="h-full" delay={(i % 3) * 0.1}>
+            <CaseCard item={item} priority={i < 2} />
+          </Reveal>
         ))}
       </div>
     </>

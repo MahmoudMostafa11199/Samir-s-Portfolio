@@ -7,6 +7,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
 import NextLink from '@/components/ui/NextLink';
 import QuoteCard from '@/components/ui/QuoteCard';
+import { Reveal } from '@/components/ui/Reveal';
 import { routing } from '@/i18n/routing';
 import { getCaseStudies } from '@/libs/apiCaseStudies';
 import { Locale } from '@/types/types';
@@ -87,52 +88,58 @@ export default async function Page({ params }: Props) {
       <CaseMeta item={item} />
 
       {/* Story */}
-      <CaseStory
-        blocks={[
-          { eyebrow: t('story.situation'), body: item.context },
-          { eyebrow: t('story.done'), body: item.summary },
-          { eyebrow: t('story.result'), body: item.result },
-        ]}
-      />
+      <Reveal>
+        <CaseStory
+          blocks={[
+            { eyebrow: t('story.situation'), body: item.context },
+            { eyebrow: t('story.done'), body: item.summary },
+            { eyebrow: t('story.result'), body: item.result },
+          ]}
+        />
+      </Reveal>
 
       {/* Hero screenshot */}
-      <figure className="container mb-8">
-        {imageUrl ? (
-          <>
-            <Image
-              src={imageUrl}
-              alt={item.slug}
-              width={1920}
-              height={1000}
-              quality={90}
-              sizes="100vw"
-              className="h-auto w-full rounded-xl border border-line"
-            />
-            <figcaption className="mt-3 text-xs text-muted tracking-wider">
-              <bdi>
-                {item.sourceTool} · {item.period}
-              </bdi>
-            </figcaption>
-          </>
-        ) : (
-          <ImagePlaceholder className="aspect-video w-full text-foreground" />
-        )}
-      </figure>
+      <Reveal>
+        <figure className="container mb-8">
+          {imageUrl ? (
+            <>
+              <Image
+                src={imageUrl}
+                alt={item.slug}
+                width={1920}
+                height={1000}
+                quality={90}
+                sizes="100vw"
+                className="h-auto w-full rounded-xl border border-line"
+              />
+              <figcaption className="mt-3 text-xs text-muted tracking-wider">
+                <bdi>
+                  {item.sourceTool} · {item.period}
+                </bdi>
+              </figcaption>
+            </>
+          ) : (
+            <ImagePlaceholder className="aspect-video w-full text-foreground" />
+          )}
+        </figure>
+      </Reveal>
 
       {item.images?.length > 1 && (
         <div className="container grid gap-4 md:grid-cols-2">
-          {item.images.slice(1).map((src) => (
-            <figure key={src}>
-              <Image
-                src={getImageUrl(src)!}
-                alt=""
-                width={1200}
-                height={700}
-                quality={85}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="h-auto w-full rounded-xl border border-line"
-              />
-            </figure>
+          {item.images.slice(1).map((src, i) => (
+            <Reveal key={src} delay={(i % 2) * 0.1}>
+              <figure>
+                <Image
+                  src={getImageUrl(src)!}
+                  alt=""
+                  width={1200}
+                  height={700}
+                  quality={85}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="h-auto w-full rounded-xl border border-line"
+                />
+              </figure>
+            </Reveal>
           ))}
         </div>
       )}
@@ -149,25 +156,29 @@ export default async function Page({ params }: Props) {
 
         {/* Client quote */}
         {item.testimonialQuote && (
-          <QuoteCard
-            item={{
-              id: item.id,
-              quote: item.testimonialQuote,
-              author: item.testimonialAuthor,
-              role: '',
-              company: '',
-            }}
-            single={true}
-          />
+          <Reveal>
+            <QuoteCard
+              item={{
+                id: item.id,
+                quote: item.testimonialQuote,
+                author: item.testimonialAuthor,
+                role: '',
+                company: '',
+              }}
+              single={true}
+            />
+          </Reveal>
         )}
 
         {/* Next case */}
         {cases.length > 1 && (
-          <NextLink
-            href={`/caseStudies/${next.slug}`}
-            title={next.title}
-            eyebrow={t('next.eyebrow')}
-          />
+          <Reveal>
+            <NextLink
+              href={`/caseStudies/${next.slug}`}
+              title={next.title}
+              eyebrow={t('next.eyebrow')}
+            />
+          </Reveal>
         )}
       </div>
 

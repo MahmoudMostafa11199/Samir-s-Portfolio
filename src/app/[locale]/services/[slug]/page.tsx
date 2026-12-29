@@ -1,6 +1,7 @@
 import ContactBand from '@/components/layout/ContactBand';
 import { Button } from '@/components/ui/Button';
 import Faq from '@/components/ui/Faq';
+import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { routing } from '@/i18n/routing';
 import { buildMetadata } from '@/utils/seo';
@@ -67,45 +68,51 @@ export default async function ServicesPage({ params }: Props) {
       {/* Includes */}
       <section className="container pt-18 md:pt-24">
         <SectionHeading eyebrow={s('name')} title={p('includes')} />
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {includes.map((item) => (
-            <li
-              key={item}
-              className="flex gap-3 rounded-xl border border-line bg-card p-4"
-            >
-              <span aria-hidden className="text-accent">
-                ✓
-              </span>
-              {item}
-            </li>
-          ))}
-        </ul>
+        <Reveal>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {includes.map((item) => (
+              <li
+                key={item}
+                className="flex gap-3 rounded-xl border border-line bg-card p-4"
+              >
+                <span aria-hidden className="text-accent">
+                  ✓
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </section>
 
       {/* Process */}
       <section className="container pt-18 md:pt-24">
         <SectionHeading eyebrow={s('name')} title={p('process')} />
-        <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, index) => (
-            <li
-              key={step}
-              className="rounded-xl border border-line bg-card p-6"
-            >
-              <span className="font-mono text-sm text-accent">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <p className="mt-4">{step}</p>
-            </li>
-          ))}
-        </ol>
+        <Reveal>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, index) => (
+              <li
+                key={step}
+                className="rounded-xl border border-line bg-card p-6"
+              >
+                <span className="font-mono text-sm text-accent">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <p className="mt-4">{step}</p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
       </section>
 
       {/* FAQ */}
       <section className="container pt-18 pb-18 md:pt-24 md:pb-24">
         <SectionHeading eyebrow={s('name')} title={p('faq')} />
         <div className="mt-6 divide-y divide-line border-y border-line">
-          {faq.map((item) => (
-            <Faq key={item.q} question={item.q} answer={item.a} />
+          {faq.map((item, i) => (
+            <Reveal key={item.q} delay={i * 0.08}>
+              <Faq question={item.q} answer={item.a} />
+            </Reveal>
           ))}
         </div>
       </section>

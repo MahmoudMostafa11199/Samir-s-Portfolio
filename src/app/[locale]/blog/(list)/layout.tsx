@@ -2,6 +2,7 @@ import CategoryFilter from '@/components/blog/CategoryFilter';
 import ContactBand from '@/components/layout/ContactBand';
 import { getCategories } from '@/libs/apiBlogs';
 import { Locale } from '@/types/types';
+import { BLOG_LOCALES } from '@/utils/constants';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 import { ReactNode } from 'react';
@@ -9,14 +10,13 @@ import { ReactNode } from 'react';
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
 
 export default async function BlogLayout({ children, params }: Props) {
+  const t = await getTranslations('Blog');
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations('Blog');
+  if (!BLOG_LOCALES.includes(locale)) redirect('/en');
 
   const categories = await getCategories(locale as Locale).catch(() => []);
-
-  if (locale !== 'ar') redirect('/en');
 
   return (
     <>
