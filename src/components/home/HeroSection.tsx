@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Button } from '../ui/Button';
 import { Setting, Stat } from '@/types/setting';
 import { getImageUrl } from '@/utils/helpers';
+import CountUp from '../ui/CountUp';
 
 type Props = {
   data: Setting | null;
@@ -115,22 +116,28 @@ export default async function HeroSection({ data }: Props) {
               sizes="(min-width: 768px) 320px, 300px"
             />
           </div>
-          <div className="absolute inset-e-0 top-1 z-20 flex max-w-38.75 flex-col rounded-[10px] border border-line bg-card px-4 py-3 md:-inset-e-2">
-            <strong className="mono text-xl sm:text-2xl leading-tight font-medium text-accent">
-              {stats.at(1)?.value}
-            </strong>
-            <span className="mt-1 text-[11px] sm:text-xs leading-4 text-muted">
-              {stats.at(1)?.label}
-            </span>
-          </div>
-          <div className="absolute inset-s-0 bottom-1 z-20 flex max-w-38.75 flex-col rounded-[10px] border border-line bg-card px-4 py-3 md:-inset-s-1">
-            <strong className="mono text-xl sm:text-2xl leading-tight font-medium text-accent">
-              {stats.at(0)?.value}
-            </strong>
-            <span className="mt-1 text-[11px] sm:text-xs leading-4 text-muted">
-              {stats.at(0)?.label}
-            </span>
-          </div>
+
+          {stats[1] && (
+            <div className="absolute inset-e-0 top-1 z-20 flex max-w-38.75 flex-col rounded-[10px] border border-line bg-card px-4 py-3 md:-inset-e-2">
+              <strong className="mono text-xl sm:text-2xl leading-tight font-medium text-accent">
+                <CountUp value={String(stats[1].value)} />
+              </strong>
+              <span className="mt-1 text-[11px] sm:text-xs leading-4 text-muted">
+                {stats[1].label}
+              </span>
+            </div>
+          )}
+
+          {stats[0] && (
+            <div className="absolute inset-s-0 bottom-1 z-20 flex max-w-38.75 flex-col rounded-[10px] border border-line bg-card px-4 py-3 md:-inset-s-1">
+              <strong className="mono text-xl sm:text-2xl leading-tight font-medium text-accent">
+                <CountUp value={String(stats[0].value)} />
+              </strong>
+              <span className="mt-1 text-[11px] sm:text-xs leading-4 text-muted">
+                {stats[0].label}
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </section>
