@@ -82,14 +82,14 @@ export default async function EducationSection() {
         <ul className="mt-5 list-disc ps-4.5 leading-[2.2] text-muted">
           {certifications.length
             ? certifications.map((cert) => (
-                <Reveal key={cert.id}>
-                  <li>{cert.name}</li>
-                </Reveal>
+                <li key={cert.id}>
+                  <Reveal>{cert.name}</Reveal>
+                </li>
               ))
             : certKeys.map((key) => (
-                <Reveal key={key}>
-                  <li>{t(`certifications.${key}`)}</li>
-                </Reveal>
+                <li key={key}>
+                  <Reveal>{t(`certifications.${key}`)}</Reveal>
+                </li>
               ))}
         </ul>
       </article>

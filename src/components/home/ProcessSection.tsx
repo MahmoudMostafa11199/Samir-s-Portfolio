@@ -18,19 +18,19 @@ export default async function ProcessSection() {
 
       <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, index) => (
-          <Reveal
-            from={ar ? 'right' : 'left'}
-            key={step.title}
-            delay={(index % 4) * 0.1}
-          >
-            <li className="h-full rounded-xl border border-line bg-card p-6">
+          <li key={step.title}>
+            <Reveal
+              className="h-full rounded-xl border border-line bg-card p-6"
+              from={ar ? 'right' : 'left'}
+              delay={(index % 4) * 0.1}
+            >
               <span className="font-mono text-sm text-accent">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <h3 className="mt-4 text-lg font-semibold">{step.title}</h3>
               <p className="mt-2 text-sm text-muted">{step.text}</p>
-            </li>
-          </Reveal>
+            </Reveal>
+          </li>
         ))}
       </ol>
     </section>
