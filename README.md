@@ -12,33 +12,34 @@ The site is a single Next.js App Router application with two locale trees (`/en`
 
 Versions are taken from `package.json`.
 
-| Area | Choice | Version |
-| --- | --- | --- |
-| Framework | Next.js (App Router, Turbopack) | 16.4.6 |
-| UI runtime | React / React DOM | 19.3.0 |
-| Language | TypeScript | ^5 |
-| Styling | Tailwind CSS (Turbopack plugin) | 4.3.3 |
-| Internationalization | next-intl | ^4.15.1 |
-| Content backend | Supabase (`@supabase/supabase-js`) | ^2.120.0 |
-| Markdown rendering | react-markdown + remark-gfm + remark-breaks | ^10.1.0 / ^4.0.1 / ^4.0.0 |
-| Carousel | embla-carousel-react | ^8.6.0 |
-| Icons | lucide-react | ^1.74.0 |
-| Class utilities | clsx + tailwind-merge | ^2.1.1 / ^3.7.0 |
-| Compiler | React Compiler (`babel-plugin-react-compiler`) | 1.0.0 |
-| Linting | ESLint 9 + eslint-config-next | ^9 / 16.4.6 |
-| Package manager | Yarn (pinned via `packageManager`) | 1.22.22 |
-
-`package.json` also lists `firebase`, `@supabase/ssr` and `framer-motion`. None of them are imported anywhere in `src`; they are leftovers from earlier iterations and can be removed.
+| Area                 | Choice                                         | Version                   |
+| -------------------- | ---------------------------------------------- | ------------------------- |
+| Framework            | Next.js (App Router, Turbopack)                | 16.4.6                    |
+| UI runtime           | React / React DOM                              | 19.3.0                    |
+| Language             | TypeScript                                     | ^5                        |
+| Styling              | Tailwind CSS (Turbopack plugin)                | 4.3.3                     |
+| Internationalization | next-intl                                      | ^4.15.1                   |
+| Content backend      | Supabase (`@supabase/supabase-js`)             | ^2.120.0                  |
+| Markdown rendering   | react-markdown + remark-gfm + remark-breaks    | ^10.1.0 / ^4.0.1 / ^4.0.0 |
+| Carousel             | embla-carousel-react                           | ^8.6.0                    |
+| Icons                | lucide-react                                   | ^1.74.0                   |
+| Class utilities      | clsx + tailwind-merge                          | ^2.1.1 / ^3.7.0           |
+| Compiler             | React Compiler (`babel-plugin-react-compiler`) | 1.0.0                     |
+| Linting              | ESLint 9 + eslint-config-next                  | ^9 / 16.4.6               |
+| Package manager      | Yarn (pinned via `packageManager`)             | 1.22.22                   |
+| Animation            | framer-motion                                  | ^14.14.0                  |
 
 ## Features
 
 **Bilingual routing**
+
 - Locale-prefixed routes (`/en/...`, `/ar/...`) via `next-intl`, with `localePrefix: 'always'` and locale detection disabled so the language only changes when the visitor chooses it.
 - `dir="rtl"` on the document for Arabic; directional Tailwind utilities (`ps-`, `me-`, `rtl:`) handle mirroring.
 - Separate font families per language, loaded with `next/font`: IBM Plex Sans Arabic for Arabic, IBM Plex Sans for English, IBM Plex Mono for numerals and metadata.
 - All interface strings live in `messages/en.json` and `messages/ar.json` and are accessed through `next-intl` namespaces.
 
 **Pages**
+
 - **Home**: hero, stats, about, services grid, process, case studies, experience, tools, FAQ, testimonials slider and contact band.
 - **Services**: eight pre-rendered pages (`technical-seo`, `on-page-seo`, `link-building`, `analytics-reporting`, `seo-strategy`, `international-seo`, `content-strategy`, `google-ads`), each with an intro, "what's included" list, four-step process and an FAQ accordion. Their copy comes from the `ServicePages` translation namespace, not from the database.
 - **Case studies**: a list and a detail page per study, with a metrics band, situation / work / result blocks, screenshots, an optional client quote and a link to the next study. Skeleton loading states are provided for both routes.
@@ -48,10 +49,12 @@ Versions are taken from `package.json`.
 - Custom 404 page, and a catch-all route that maps unknown paths to it.
 
 **Presentation**
+
 - Light and dark themes driven by CSS custom properties in `src/app/globals.css` and a `.dark` class on `<html>`. An inline script in the root layout applies the stored preference before first paint to avoid a flash; the choice is persisted in `localStorage` under `isDarkMode` and defaults to the OS preference.
 - Sticky navbar that changes on scroll, mobile menu, language switcher, scroll-to-top control, and a floating WhatsApp button with a pre-filled message.
 
 **SEO**
+
 - Per-route `generateMetadata` built through a shared `buildMetadata` helper: absolute titles, canonical URL, `hreflang` alternates for both locales plus `x-default`, and Open Graph tags (website for static pages, article with `publishedTime` for posts).
 - JSON-LD structured data: `Person` on the home page, `ProfilePage` on the about page, `BlogPosting` on articles, `Article` on case studies.
 - `app/sitemap.ts` generates entries for all static routes, service pages, case studies and articles, with language alternates; `app/robots.ts` allows crawling and points at the sitemap.
@@ -113,7 +116,11 @@ cd Samir-s-Portfolio
 yarn install
 ```
 
-Create `.env.local` in the project root. The repository does not ship an example file and `.env*` is gitignored, so this step is manual:
+```bash
+cp .env.example .env.local
+```
+
+`.env*` is gitignored, but `.env.example` is committed as the template.
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
@@ -124,12 +131,12 @@ NEXT_PUBLIC_DOMAIN_URL=http://localhost:3000
 
 ### Environment variables
 
-| Variable | Required | Used for |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase client URL (`src/libs/supabase.ts`) and the base for public storage URLs (`src/utils/constants.ts`). |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Read key for the Supabase client. Only public reads are performed; no authenticated or write operations exist in the app. |
-| `NEXT_PUBLIC_SUPABASE_HOSTNAME` | Yes | Hostname only, without protocol. Allowed in `next.config.ts` under `images.remotePatterns` so `next/image` can optimize images served from the public storage bucket. |
-| `NEXT_PUBLIC_DOMAIN_URL` | No | Canonical origin used for metadata, sitemap and JSON-LD. Defaults to `https://samir-elshahat.vercel.app`. |
+| Variable                               | Required | Used for                                                                                                                                                              |
+| -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`             | Yes      | Supabase client URL (`src/libs/supabase.ts`) and the base for public storage URLs (`src/utils/constants.ts`).                                                         |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes      | Read key for the Supabase client. Only public reads are performed; no authenticated or write operations exist in the app.                                             |
+| `NEXT_PUBLIC_SUPABASE_HOSTNAME`        | Yes      | Hostname only, without protocol. Allowed in `next.config.ts` under `images.remotePatterns` so `next/image` can optimize images served from the public storage bucket. |
+| `NEXT_PUBLIC_DOMAIN_URL`               | No       | Canonical origin used for metadata, sitemap and JSON-LD. Defaults to `https://samir-elshahat.vercel.app`.                                                             |
 
 ### Run
 
@@ -144,17 +151,17 @@ yarn lint       # ESLint
 
 All content is stored in Supabase and read with the public key. Localized text uses paired `_en` / `_ar` columns throughout; the data layer selects the column for the current locale and falls back to English when the Arabic value is empty.
 
-| Table | Holds | Notable columns |
-| --- | --- | --- |
-| `site_settings` | Site-wide identity and contact details, as a single row with `id = 1` | `name`, `headline`, `tagline`, `summary`, `about_short`, `about_long`, `industries`, `stats`, `whatsapp`, `email`, `linkedin`, `other`, `phone`, `photo_url` |
-| `articles` | Blog posts | `slug`, `category_id`, `title`, `excerpt`, `content` (Markdown), `cover_url`, `is_published`, `published_at` |
-| `categories` | Blog categories | `name`, `slug` |
-| `case_studies` | Case studies | `slug`, `title`, `client`, `industry`, `role`, `summary`, `context`, `result`, `headline`, `period`, `images[]`, `metrics` (JSON array of `{value,label}`), `source_tool`, `testimonial_quote`, `testimonial_author`, `attribution_check`, `sort_order`, `published` |
-| `testimonials` | Client quotes | `quote`, `author`, `role`, `company`, `sort_order`, `published` |
-| `experiences` | Work history | `role`, `company`, `location`, `achievment[]`, `tag[]`, `start_date`, `end_date`, `sort_order`, `published` |
-| `skills` | Skills and tools | `name`, `kind` (`tool` for tools, anything else is treated as a skill), `published` |
-| `education` | Degrees | `degree`, `field`, `institution`, `start_year`, `end_year`, `sort_order` |
-| `certifications` | Certifications | `name`, `issuer`, `image`, `year`, `sort_order`, `published` |
+| Table            | Holds                                                                 | Notable columns                                                                                                                                                                                                                                                      |
+| ---------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `site_settings`  | Site-wide identity and contact details, as a single row with `id = 1` | `name`, `headline`, `tagline`, `summary`, `about_short`, `about_long`, `industries`, `stats`, `whatsapp`, `email`, `linkedin`, `other`, `phone`, `photo_url`                                                                                                         |
+| `articles`       | Blog posts                                                            | `slug`, `category_id`, `title`, `excerpt`, `content` (Markdown), `cover_url`, `is_published`, `published_at`                                                                                                                                                         |
+| `categories`     | Blog categories                                                       | `name`, `slug`                                                                                                                                                                                                                                                       |
+| `case_studies`   | Case studies                                                          | `slug`, `title`, `client`, `industry`, `role`, `summary`, `context`, `result`, `headline`, `period`, `images[]`, `metrics` (JSON array of `{value,label}`), `source_tool`, `testimonial_quote`, `testimonial_author`, `attribution_check`, `sort_order`, `published` |
+| `testimonials`   | Client quotes                                                         | `quote`, `author`, `role`, `company`, `sort_order`, `published`                                                                                                                                                                                                      |
+| `experiences`    | Work history                                                          | `role`, `company`, `location`, `achievment[]`, `tag[]`, `start_date`, `end_date`, `sort_order`, `published`                                                                                                                                                          |
+| `skills`         | Skills and tools                                                      | `name`, `kind` (`tool` for tools, anything else is treated as a skill), `published`                                                                                                                                                                                  |
+| `education`      | Degrees                                                               | `degree`, `field`, `institution`, `start_year`, `end_year`, `sort_order`                                                                                                                                                                                             |
+| `certifications` | Certifications                                                        | `name`, `issuer`, `image`, `year`, `sort_order`, `published`                                                                                                                                                                                                         |
 
 Two content conventions matter when editing data:
 
@@ -169,14 +176,14 @@ Two content conventions matter when editing data:
 
 Most routes are statically generated and revalidated on an interval. Values are declared per route with `export const revalidate`:
 
-| Route | Revalidate |
-| --- | --- |
-| `/`, `/about` | 6 hours (21600) |
-| `/caseStudies`, `/caseStudies/[slug]`, `/contact` | 12 hours (43200) |
-| `/blog`, `/blog/category/[slug]` | 12 hours (43200) |
-| `/blog/[slug]` | 24 hours (86400) |
-| `/sitemap.xml` | 12 hours (43200) |
-| `/services/[slug]` | Static, generated from translations |
+| Route                                             | Revalidate                          |
+| ------------------------------------------------- | ----------------------------------- |
+| `/`, `/about`                                     | 6 hours (21600)                     |
+| `/caseStudies`, `/caseStudies/[slug]`, `/contact` | 12 hours (43200)                    |
+| `/blog`, `/blog/category/[slug]`                  | 12 hours (43200)                    |
+| `/blog/[slug]`                                    | 24 hours (86400)                    |
+| `/sitemap.xml`                                    | 12 hours (43200)                    |
+| `/services/[slug]`                                | Static, generated from translations |
 
 Case study detail and category pages enumerate their slugs at build time with `generateStaticParams`, reading them from Supabase.
 
