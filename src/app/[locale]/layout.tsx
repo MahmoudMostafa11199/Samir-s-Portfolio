@@ -62,7 +62,7 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(SITE_URL),
-    icons: { icon: '/icon' },
+    icons: { icon: '/icon.png' },
     title: {
       default: `${t('siteName')} | ${t('homeTitle')}`,
       template: `%s | ${t('siteName')}`,

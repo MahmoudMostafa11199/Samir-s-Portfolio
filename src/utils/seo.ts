@@ -50,11 +50,11 @@ export function buildMetadata({
       alternateLocale: locales
         .filter((l) => l !== locale)
         .map((l) => ogLocales[l]),
+      images: [article?.image ?? `/${locale}/opengrapth-image`],
       ...(article
         ? {
             type: 'article',
             publishedTime: article.publishedTime,
-            ...(article.image && { images: [article.image] }),
           }
         : { type: 'website' }),
     },
